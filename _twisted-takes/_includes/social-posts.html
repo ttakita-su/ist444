@@ -1,0 +1,21 @@
+{%- comment -%}
+  Links to the team's own social posts about a review or article
+  (front matter `social_posts`: a list of platform / url / label).
+  Parameters: items (required). Outputs nothing when the list is empty.
+{%- endcomment -%}
+{%- if include.items and include.items.size > 0 %}
+<section class="our-posts" aria-labelledby="our-posts-heading">
+  <h2 class="our-posts__heading" id="our-posts-heading">Watch our take</h2>
+  <ul class="our-posts__list">
+    {%- for op in include.items %}
+      {%- case op.platform -%}
+        {%- when "instagram" -%}{%- assign op_name = "Instagram" -%}
+        {%- when "tiktok" -%}{%- assign op_name = "TikTok" -%}
+        {%- when "youtube" -%}{%- assign op_name = "YouTube" -%}
+        {%- else -%}{%- assign op_name = op.platform -%}
+      {%- endcase %}
+    <li><a href="{{ op.url | escape }}" rel="noopener" data-social="{{ op.platform | escape }}">{{ op.label | default: op_name }}</a> <span class="facts__note">({{ op_name }}, opens an external site)</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

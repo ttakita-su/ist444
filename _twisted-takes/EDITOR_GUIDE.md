@@ -106,7 +106,7 @@ Front matter is the block between the two `---` lines at the very top of a conte
 | `slug` | Yes | Same as the file name without `.md` | The page address `/reviews/<slug>/`; how other files refer to this review | — |
 | `year` | Yes | Number, e.g. `2016` (TV: year the season premiered) | "(2016)" after the title, card meta, year sorting; genre sections list oldest first | — |
 | `media_type` | Yes | `"movie"` or `"tv"` | "Movie review"/"TV review" label, Format filter, which genre-page section it appears in | Defaults to `"movie"` |
-| `primary_genre` | Yes | `sci-fi`, `true-crime`, `fantasy`, `rom-com`, `horror`, `drama`, `comedy` (a `key` in `_data/genres.yml`) | Genre sections, genre filter, accent color, breadcrumb | Misspelled: review appears only on the Reviews page |
+| `primary_genre` | Yes | `sci-fi`, `true-crime`, `fantasy`, `rom-com`, `horror`, `drama`, `comedy`, `mystery-thriller` (a `key` in `_data/genres.yml`) | Genre sections, genre filter, accent color, breadcrumb | Misspelled: review appears only on the Reviews page |
 | `subgenre` | No | Short label | Added to the Genre row and the card kicker; searchable | Hidden |
 | `tags` | Yes | 3–6 lowercase hyphenated words | Tags row (each links to a Reviews search); search | Row hidden |
 | `moods` | No | 2–3 of: thoughtful, mind-bending, tense, eerie, cozy, romantic, funny, adventurous, emotional, unsettling, investigative | Mood row; search | Row hidden |
@@ -131,6 +131,8 @@ Front matter is the block between the two `---` lines at the very top of a conte
 | `related_reviews` | Yes | Two items, each `slug:` (existing review) + `reason:` | "If this sounds like your kind of movie" (or "show" for TV) cards | Section hidden; unknown slugs skipped |
 | `sources` | No | Items with `label:` and `url:` (official pages preferred) | "Sources and credits" list | Only the image credit shown |
 | `trailer_url` | No | Official trailer URL only; never guess | "Watch the official trailer" link | Hidden |
+| `social_posts` | No | Our own posts about this title: items with `platform:` (`youtube`, `tiktok` or `instagram`), `url:` and a spoiler-free `label:` | "Watch our take" links above "Your take" (also works on posts and Watch Next collections) | Section hidden |
+| `discussion_links` | No | `instagram:` / `tiktok:` / `youtube:` URLs of the post where this title's conversation is happening | The "Answer on …" buttons in "Your take" (also works on posts and Watch Next collections) | Each empty entry falls back to the genre's `discussion_links`, then the profile URL |
 | `season` | TV | Number, or `null` for a whole or limited series | ", season 1" after the title, card meta, Season row, browser title | Omitted |
 | `episodes` | TV | Number or `null` | "(9 episodes)" in the Season row | Omitted |
 | `creator` | TV | Verified name(s) | "Created by" row; card meta when there is no director | Row omitted |
@@ -350,7 +352,7 @@ Commit the new PNGs. Run it after adding content or changing a headline, title o
 2. Commit. Links appear in the footer ("Follow"), the home page "Join the conversation" box, the Community page and the "Your take" box on every review, article and genre hub. An empty value hides that platform everywhere and the site shows plain text instead.
 3. Open each link on the live site to confirm it reaches the right profile.
 
-**Links to specific posts.** For a genre conversation, put post URLs in that genre's `discussion_links` in `_data/genres.yml`; they appear on the genre hub and on that genre's reviews. For this week's question, use `discussion_links` in `_data/weekly_prompt.yml`; they appear on the Community page. Any empty entry falls back to the profile URL above.
+**Links to specific posts.** When we post about one title (for example a YouTube Short about a movie), add it to that review's front matter: `social_posts` lists it under "Watch our take", and `discussion_links` points that review's "Answer on …" buttons at the post's comments (see the [field reference](#review-front-matter-reference); `_reviews/hocus-pocus.md` is an example). Posts and Watch Next collections accept the same two fields. For a genre conversation, put post URLs in that genre's `discussion_links` in `_data/genres.yml`; they appear on the genre hub and on that genre's reviews that don't set their own. For this week's question, use `discussion_links` in `_data/weekly_prompt.yml`; they appear on the Community page. Any empty entry falls back to the profile URL above.
 
 These links point away from the blog, so they never get UTM tags. UTM tags go on links in your posts and bios that point **to** the blog ([README: Campaign links](README.md#campaign-links-utm-tags)).
 
@@ -426,7 +428,7 @@ discussion_links:                # this week's posts; empty values fall back to 
 - **Rating scale:** `_data/rating_scale.yml` holds the 1–5 labels and meanings shown on the About page. A review shows stars only when its own `score` is set.
 - **Other About text** (mission, the five launch genres, the Sample-label note) is in `about/index.md`.
 
-Adding another genre (optional; Drama and Comedy were added this way): add an entry to `_data/genres.yml` (`key`, `name`, `accent`, `short_description`, `labels`, `discussion_question`, `discussion_links`), create `genres/<key>.md` (copy an existing hub and change `title`, `genre_key`, `permalink`, `description` and the intro), review the hard-coded "seven genres" wording in `reviews/index.html`, `genres/index.html` and `about/index.md`, add the key to the `primary_genre` lists in `templates/` and this guide, and add it to `GENRES` in `tools/browser-check.mjs`.
+Adding another genre (optional; Drama, Comedy and Mystery & Thriller were added this way): add an entry to `_data/genres.yml` (`key`, `name`, `accent`, `short_description`, `labels`, `discussion_question`, `discussion_links`), create `genres/<key>.md` (copy an existing hub and change `title`, `genre_key`, `permalink`, `description` and the intro), review the hard-coded "eight genres" wording in `reviews/index.html`, `genres/index.html` and `about/index.md`, add the key to the `primary_genre` lists in `templates/` and this guide, and add it to `GENRES` in `tools/browser-check.mjs`.
 
 ## Pre-publish checklist
 

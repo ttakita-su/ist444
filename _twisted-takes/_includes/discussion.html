@@ -1,13 +1,14 @@
 {%- comment -%}
   The discussion question at the end of a review or article.
   Parameters: question (required), links (optional hash of specific social
-  post URLs; falls back to the profiles in _config.yml).
+  post URLs), fallback (optional second hash for entries `links` leaves
+  empty). Anything still empty falls back to the profiles in _config.yml.
 {%- endcomment -%}
 {%- if include.question -%}
 <section class="discuss" aria-labelledby="discuss-heading">
   <h2 class="discuss__heading" id="discuss-heading">Your take</h2>
   <p class="discuss__question">{{ include.question }}</p>
-  {%- capture discuss_social -%}{% include social-links.html links=include.links verb="Answer on" class="social-links--buttons" %}{%- endcapture -%}
+  {%- capture discuss_social -%}{% include social-links.html links=include.links fallback=include.fallback verb="Answer on" class="social-links--buttons" %}{%- endcapture -%}
   {%- if discuss_social contains "<a" %}
   <p>Tell us on our channels. Disagree respectfully, and label spoilers.</p>
   {{ discuss_social }}

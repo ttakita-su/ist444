@@ -38,7 +38,9 @@ layout: default
   </section>
   {%- endif %}
 
-  {% include discussion.html question=page.discussion_question %}
+  {% include social-posts.html items=page.social_posts %}
+
+  {% include discussion.html question=page.discussion_question links=page.discussion_links %}
 
   {%- if page.collection == "watch_next" -%}{%- assign share_type = "collection" -%}{%- else -%}{%- assign share_type = "article" -%}{%- endif %}
   {% include share.html type=share_type %}

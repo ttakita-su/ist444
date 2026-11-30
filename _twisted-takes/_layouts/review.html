@@ -78,7 +78,9 @@ layout: default
   <p class="trailer"><a href="{{ page.trailer_url | escape }}" rel="noopener">Watch the official trailer</a> <span class="facts__note">(opens an external site)</span></p>
   {%- endif %}
 
-  {% include discussion.html question=page.discussion_question links=genre.discussion_links %}
+  {% include social-posts.html items=page.social_posts %}
+
+  {% include discussion.html question=page.discussion_question links=page.discussion_links fallback=genre.discussion_links %}
 
   {% include share.html type="review" %}
 

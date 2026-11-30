@@ -11,6 +11,10 @@ editorial_status: "sample"
 author: "Twisted Takes"
 tags: ["announcements", "community"]
 discussion_question: "What is one movie you think more people should see, and what would you say to get a friend to press play?"
+social_posts:
+  - platform: "youtube"
+    url: "https://www.youtube.com/shorts/sffvK8P3FGs"
+    label: "Our YouTube Short: Welcome to Twisted Takes"
 ---
 
 Twisted Takes is a movie and TV review community run by a team of students. You can also find us on Instagram, TikTok and YouTube, where we keep things quick. This blog is where we slow down: longer reviews, recommendations and questions worth arguing about.

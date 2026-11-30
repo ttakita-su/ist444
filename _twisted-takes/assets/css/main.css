@@ -740,6 +740,12 @@ details.spoiler > :last-child { margin-bottom: 1rem; }
 
 .trailer { font-size: 0.9375rem; }
 
+/* The team's own social posts about this title (front matter social_posts). */
+.our-posts { margin: 2rem 0 0; }
+.our-posts__heading { margin: 0 0 0.5rem; font-family: var(--font-sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--genre-accent, var(--color-accent)); }
+.our-posts__list { margin: 0; padding-left: 1.1rem; font-size: 0.9375rem; }
+.our-posts__list li + li { margin-top: 0.35rem; }
+
 @media (max-width: 600px) {
   .review-facts { grid-template-columns: 1fr; padding: 1rem; }
   .review-facts__cover { max-width: 220px; }

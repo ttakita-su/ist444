@@ -422,7 +422,7 @@ Both scripts read `url` and `baseurl` from `_config.yml` and check the built `_s
 | `--screenshots shots` | Also save full-page screenshots into `shots/` |
 | `--expect-analytics` | Require analytics requests (production build with an ID) |
 
-> `browser-check.mjs` reads its expected counts (reviews per genre, movie cards, Watch Next collections) from the built `search.json`, and the expected page background from `--color-bg` in `assets/css/main.css`, so adding reviews or collections or changing colors does not break it. It does assume the seven genre hubs (`sci-fi`, `true-crime`, `fantasy`, `rom-com`, `horror`, `drama`, `comedy`); add the key to `GENRES` at the top of the script if you add another genre.
+> `browser-check.mjs` reads its expected counts (reviews per genre, movie cards, Watch Next collections) from the built `search.json`, and the expected page background from `--color-bg` in `assets/css/main.css`, so adding reviews or collections or changing colors does not break it. It does assume the eight genre hubs (`sci-fi`, `true-crime`, `fantasy`, `rom-com`, `horror`, `drama`, `comedy`, `mystery-thriller`); add the key to `GENRES` at the top of the script if you add another genre.
 
 ## Troubleshooting
 

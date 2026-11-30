@@ -53,9 +53,9 @@ featured:
 # "https://www.tiktok.com/@yourhandle", "https://www.youtube.com/@yourhandle".
 # Leave a value empty ("") and every link to that platform is hidden.
 social:
-  instagram: ""
-  tiktok: ""
-  youtube: ""
+  instagram: "https://www.instagram.com/twistedtakess_/"
+  tiktok: "https://www.tiktok.com/@twistedtakess_"
+  youtube: "https://www.youtube.com/@twistedtakes486"
 
 # --- Analytics (Google Analytics 4) ------------------------------------------------
 # Paste the web stream's Measurement ID (it starts with "G-"). While this is

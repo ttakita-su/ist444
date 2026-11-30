@@ -25,6 +25,14 @@ editorial_status: "sample"
 author: "Twisted Takes"
 date: 2026-10-20
 discussion_question: "If you watched Hocus Pocus for the first time today, with no nostalgia at all, would it still feel like a Halloween classic?"
+discussion_links:
+  instagram: ""
+  tiktok: ""
+  youtube: "https://www.youtube.com/shorts/eKrI7qkQtVg"
+social_posts:
+  - platform: "youtube"
+    url: "https://www.youtube.com/shorts/eKrI7qkQtVg"
+    label: "Our YouTube Short: Hocus Pocus, timeless Halloween classic or just nostalgia?"
 related_reviews:
   - slug: "harry-potter-and-the-sorcerers-stone"
     reason: "Another family fantasy where kids stumble into a world of spells the grown-ups never noticed, best watched under a blanket."

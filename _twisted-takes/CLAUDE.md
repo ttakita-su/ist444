@@ -39,7 +39,8 @@ Team is only who's in `_data/team.yml`. Never invent teammates or roles.
   - For new content, set `social_image: "/assets/images/social/<slug>.png"` and run
     `npm run social-cards -- <slug>` in `tools/` before building.
   - Adding a review to a genre: update `genres/<key>.md`, whose intro and description name every film.
-- Social and form URLs in `_config.yml` stay empty until the team supplies real ones.
-  Never guess a handle.
+- Social profile URLs in `_config.yml` came from the team (@twistedtakess_ on Instagram and
+  TikTok, @twistedtakes486 on YouTube). The form URL stays empty until the team supplies one. Never guess a
+  handle or a post URL; link a team post from a review via `social_posts` / `discussion_links`.
 
 Field reference: `EDITOR_GUIDE.md`. GA4 and the tools: `README.md`.

@@ -12,7 +12,7 @@ creator: "Creator Name"                 # shown as "Created by"; verified only, 
 network: "Streaming service or network" # verified only, else null
 director: null                          # usually null for TV
 runtime_minutes: 50                     # typical episode length; verified only, else null
-primary_genre: "sci-fi"                 # (required) sci-fi | true-crime | fantasy | rom-com | horror | drama | comedy
+primary_genre: "sci-fi"                 # (required) sci-fi | true-crime | fantasy | rom-com | horror | drama | comedy | mystery-thriller
 subgenre: "Short label"
 tags: ["tag-one", "tag-two", "tag-three"]
 moods: ["thoughtful", "tense"]
@@ -32,6 +32,11 @@ editorial_status: "sample"
 author: "Twisted Takes"
 date: 2026-10-25
 discussion_question: "A specific question about this season."
+discussion_links:                       # optional, as in review-movie.md
+  instagram: ""
+  tiktok: ""
+  youtube: ""
+social_posts: []                        # optional: our own posts about the show (see review-movie.md)
 related_reviews:
   - slug: "arrival"
     reason: "The connection."

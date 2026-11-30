@@ -61,7 +61,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const u = (p) => origin + base + p;
 
 // The genre hubs, in the order of _data/genres.yml. Add a key here when you add a genre.
-const GENRES = ['sci-fi', 'true-crime', 'fantasy', 'rom-com', 'horror', 'drama', 'comedy'];
+const GENRES = ['sci-fi', 'true-crime', 'fantasy', 'rom-com', 'horror', 'drama', 'comedy', 'mystery-thriller'];
 
 // Expected counts come from the built search index, so adding reviews later does not break the checks.
 const index = JSON.parse(readFileSync(join(siteDir, 'search.json'), 'utf8'));
