@@ -68,8 +68,8 @@ Front matter is the block between the two `---` lines at the very top of a conte
 - Unknown or unverified facts: `null` with no quotes.
 - Dates: `2026-10-26` (YYYY-MM-DD). Numbers (`year`, `runtime_minutes`, `score`) have no quotes.
 - Indent with spaces, never tabs. Keep nested items (`related_reviews`, `sources`, `picks`) lined up exactly as in the template.
-- Slugs and file names: lowercase, hyphens, no spaces (`howls-moving-castle`).
-- Internal links in the body use this pattern so they survive a base-path change: `[Arrival]({{ '/reviews/arrival/' | relative_url }})`.
+- Slugs and file names: lowercase, hyphens, no spaces (`uptown-girls`).
+- Internal links in the body use this pattern so they survive a base-path change: `[Casper]({{ '/reviews/casper/' | relative_url }})`.
 
 ## Writing guidelines
 
@@ -106,7 +106,7 @@ Front matter is the block between the two `---` lines at the very top of a conte
 | `slug` | Yes | Same as the file name without `.md` | The page address `/reviews/<slug>/`; how other files refer to this review | — |
 | `year` | Yes | Number, e.g. `2016` (TV: year the season premiered) | "(2016)" after the title, card meta, year sorting; genre sections list oldest first | — |
 | `media_type` | Yes | `"movie"` or `"tv"` | "Movie review"/"TV review" label, Format filter, which genre-page section it appears in | Defaults to `"movie"` |
-| `primary_genre` | Yes | `sci-fi`, `true-crime`, `fantasy`, `rom-com`, `horror`, `drama`, `comedy`, `mystery-thriller` (a `key` in `_data/genres.yml`) | Genre sections, genre filter, accent color, breadcrumb | Misspelled: review appears only on the Reviews page |
+| `primary_genre` | Yes | `fantasy`, `rom-com`, `drama`, `comedy`, `mystery-thriller` (a `key` in `_data/genres.yml`) | Genre sections, genre filter, accent color, breadcrumb | Misspelled: review appears only on the Reviews page |
 | `subgenre` | No | Short label | Added to the Genre row and the card kicker; searchable | Hidden |
 | `tags` | Yes | 3–6 lowercase hyphenated words | Tags row (each links to a Reviews search); search | Row hidden |
 | `moods` | No | 2–3 of: thoughtful, mind-bending, tense, eerie, cozy, romantic, funny, adventurous, emotional, unsettling, investigative | Mood row; search | Row hidden |
@@ -177,10 +177,10 @@ In `_config.yml`:
 ```yaml
 featured:
   collection: "posts"          # posts or watch_next
-  slug: "five-genres-five-starting-points"
+  slug: "our-holiday-movie-series"
 ```
 
-For a post, the slug is the file name without the date and `.md` (`2026-10-18-five-genres-five-starting-points.md` → `five-genres-five-starting-points`). For a Watch Next collection, use `collection: "watch_next"` and its `slug:` (e.g. `if-you-liked-inception`). If the slug is not found, the newest post is featured. The feature uses the item's `image`, `kicker`, `title`, `excerpt` and byline.
+For a post, the slug is the file name without the date and `.md` (`2026-11-30-our-holiday-movie-series.md` → `our-holiday-movie-series`). For a Watch Next collection, use `collection: "watch_next"` and its `slug:` (e.g. `holiday-movie-picks`). If the slug is not found, the newest post is featured. The feature uses the item's `image`, `kicker`, `title`, `excerpt` and byline.
 
 ### Tagline
 
@@ -262,7 +262,7 @@ The home page genre sections list movies **and** TV, oldest first, so a genre wh
 
 1. Copy `templates/post.md` to `_posts/2026-10-26-best-rewatches.md`. The date in the file name is the publish date; the address becomes `/articles/2026/10/best-rewatches/`.
 2. Fill in `title`, `kicker` (small label, e.g. "Recommendations"), `excerpt`, `description`, `image` (8:5, e.g. 1200×750, in `assets/images/editorial/`), `image_alt`, `image_credit`, `author`, `tags` and an optional `discussion_question`. Keep `editorial_status: "sample"` until approved.
-3. Write the article in Markdown below the front matter. Link to reviews with `{{ '/reviews/arrival/' | relative_url }}`.
+3. Write the article in Markdown below the front matter. Link to reviews with `{{ '/reviews/casper/' | relative_url }}`.
 4. Commit. The post appears on the Articles page, in the home page's "Recent articles" (newest 6 posts and collections), in "More from Twisted Takes" on other articles, in search results on the Reviews page and in `feed.xml`.
 5. To make it the home page feature, see [Featured story](#featured-story).
 
@@ -276,9 +276,9 @@ A post dated in the future stays hidden until the first build on or after that d
 
    ```yaml
    picks:
-     - slug: "arrival"
+     - slug: "hocus-pocus"
        reason: "A quiet puzzle built on language, for viewers who liked the thinking more than the explosions."
-     - slug: "spirited-away"
+     - slug: "casper"
        reason: "Another world with its own rules, explored at a gentle pace."
    ```
 
@@ -287,7 +287,7 @@ A post dated in the future stays hidden until the first build on or after that d
 
 ## 8. Replace cover art and credit it
 
-Most covers in `assets/images/covers/` are **original Twisted Takes artwork**. Hocus Pocus, Don't Say Good Luck and South Park use **official posters or key art**, which the team decided to use as fair use for criticism and identification. The footer says covers are mostly original and that official art is credited on each review.
+Every review cover in `assets/images/covers/` is an **official poster or key art** image, which the team decided to use as fair use for criticism and identification (Modern Family uses only the show's logo, because its official art shows later-season characters). `placeholder.svg` is the fallback for a review whose art isn't ready. The footer says covers are mostly original and that official art is credited on each review.
 
 Allowed:
 
@@ -301,17 +301,17 @@ Not allowed: fan art, unofficial edits or watermarked copies; screenshots grabbe
 Cards crop covers to the top 800×640 (5:4), so official art goes in that top area with the usual title panel underneath (see `hocus-pocus.jpg`): a portrait poster sits centered on a blurred copy of itself, and landscape key art fills the area.
 
 1. Make the image 4:5 portrait, ideally 800×1000 px, saved as JPG or WebP under about 200 KB (SVG for flat artwork).
-2. Name it after the slug and upload it to `assets/images/covers/`, e.g. `assets/images/covers/arrival.jpg`.
+2. Name it after the slug and upload it to `assets/images/covers/`, e.g. `assets/images/covers/past-lives.jpg`.
 3. In the review's front matter, update:
 
    ```yaml
-   image: "/assets/images/covers/arrival.jpg"
+   image: "/assets/images/covers/past-lives.jpg"
    image_alt: "Describe what the image shows, without spoilers."
    image_credit: "Photo by Sara for Twisted Takes."      # or: "Image: NAME, licensed CC BY 4.0." / "Publicity image courtesy of STUDIO, used with permission."
    ```
 
 4. Delete the old file if nothing else uses it.
-5. Regenerate the link-preview image: `npm run social-cards -- arrival` ([Social preview images](#social-preview-images)).
+5. Regenerate the link-preview image: `npm run social-cards -- past-lives` ([Social preview images](#social-preview-images)).
 6. Check the review page (cover and caption), a card and the Genres page.
 
 Article and collection images work the same way in `assets/images/editorial/`, at 8:5 (1200×750).
@@ -332,7 +332,7 @@ Then, from `tools/`:
 
 ```sh
 npm run social-cards              # every review, post and collection, default.png and apple-touch-icon.png
-npm run social-cards -- arrival   # only files whose name contains "arrival"
+npm run social-cards -- casper    # only files whose name contains "casper"
 npm run social-cards -- default   # only the site default card
 ```
 
@@ -414,8 +414,8 @@ week_of: 2026-10-26              # Monday the question goes live
 question: "Which sequel or series continuation was actually worth it?"
 context: "One or two sentences that set it up."
 related:                         # review slugs to suggest as starting points
-  - "the-fellowship-of-the-ring"
-  - "the-conjuring"
+  - "hocus-pocus"
+  - "casper"
 discussion_links:                # this week's posts; empty values fall back to the profiles
   instagram: ""
   tiktok: ""
@@ -426,9 +426,9 @@ discussion_links:                # this week's posts; empty values fall back to 
 
 - **Team:** edit `_data/team.yml` (`name` and `role` per person, shown in that order). List only people and roles the team has confirmed.
 - **Rating scale:** `_data/rating_scale.yml` holds the 1–5 labels and meanings shown on the About page. A review shows stars only when its own `score` is set.
-- **Other About text** (mission, the five launch genres, the Sample-label note) is in `about/index.md`.
+- **Other About text** (mission, the genre list, the Sample-label note) is in `about/index.md`.
 
-Adding another genre (optional; Drama, Comedy and Mystery & Thriller were added this way): add an entry to `_data/genres.yml` (`key`, `name`, `accent`, `short_description`, `labels`, `discussion_question`, `discussion_links`), create `genres/<key>.md` (copy an existing hub and change `title`, `genre_key`, `permalink`, `description` and the intro), review the hard-coded "eight genres" wording in `reviews/index.html`, `genres/index.html` and `about/index.md`, add the key to the `primary_genre` lists in `templates/` and this guide, and add it to `GENRES` in `tools/browser-check.mjs`.
+Adding another genre (optional; Drama, Comedy and Mystery & Thriller were added this way): add an entry to `_data/genres.yml` (`key`, `name`, `accent`, `short_description`, `labels`, `discussion_question`, `discussion_links`), create `genres/<key>.md` (copy an existing hub and change `title`, `genre_key`, `permalink`, `description` and the intro), review the hard-coded "five genres" wording in `reviews/index.html`, `genres/index.html` and `about/index.md`, add the key to the `primary_genre` lists in `templates/` and this guide, and add it to `GENRES` in `tools/browser-check.mjs`.
 
 ## Pre-publish checklist
 

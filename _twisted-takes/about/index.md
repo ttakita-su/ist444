@@ -7,7 +7,7 @@ lede: "A student team that reviews movies and TV, argues about them in good fait
 
 ## What we do
 
-Twisted Takes reviews and discusses movies and TV across several genres. We launched with five: [Sci-Fi]({{ '/genres/sci-fi/' | relative_url }}), [True Crime]({{ '/genres/true-crime/' | relative_url }}), [Fantasy]({{ '/genres/fantasy/' | relative_url }}), [Rom-Com]({{ '/genres/rom-com/' | relative_url }}) and [Horror]({{ '/genres/horror/' | relative_url }}). [Drama]({{ '/genres/drama/' | relative_url }}) and [Comedy]({{ '/genres/comedy/' | relative_url }}) joined in October 2026, and [Mystery & Thriller]({{ '/genres/mystery-thriller/' | relative_url }}) in November. Movies came first; TV reviews, starting with South Park, share the same genre pages.
+Twisted Takes reviews and discusses movies and TV across five genres: [Fantasy]({{ '/genres/fantasy/' | relative_url }}), [Rom-Com]({{ '/genres/rom-com/' | relative_url }}), [Drama]({{ '/genres/drama/' | relative_url }}), [Comedy]({{ '/genres/comedy/' | relative_url }}) and [Mystery & Thriller]({{ '/genres/mystery-thriller/' | relative_url }}). Many of the titles we review start as short videos on our Instagram, TikTok and YouTube channels, and movies and TV series share the same genre pages.
 
 Our goal is simple: help people discover entertainment worth their time, and put different opinions side by side so you can decide for yourself.
 
@@ -21,7 +21,7 @@ We share an interest in entertainment, and in the conversations it starts: the g
 
 ## How the blog fits with our channels
 
-Our Instagram, TikTok and YouTube channels carry the short videos and visuals. This blog adds the detail those formats leave out: longer reviews, genre hubs, [Watch Next]({{ '/watch-next/' | relative_url }}) recommendation collections and discussion prompts you can take back to the comments.
+Our Instagram, TikTok and YouTube channels carry the short videos and visuals. This blog adds the detail those formats leave out: longer reviews, genre hubs, articles and discussion prompts you can take back to the comments.
 
 ## Opinions, disagreement and spoilers
 

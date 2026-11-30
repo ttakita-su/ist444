@@ -12,7 +12,7 @@ creator: "Creator Name"                 # shown as "Created by"; verified only, 
 network: "Streaming service or network" # verified only, else null
 director: null                          # usually null for TV
 runtime_minutes: 50                     # typical episode length; verified only, else null
-primary_genre: "sci-fi"                 # (required) sci-fi | true-crime | fantasy | rom-com | horror | drama | comedy | mystery-thriller
+primary_genre: "comedy"                 # (required) fantasy | rom-com | drama | comedy | mystery-thriller
 subgenre: "Short label"
 tags: ["tag-one", "tag-two", "tag-three"]
 moods: ["thoughtful", "tense"]
@@ -38,9 +38,9 @@ discussion_links:                       # optional, as in review-movie.md
   youtube: ""
 social_posts: []                        # optional: our own posts about the show (see review-movie.md)
 related_reviews:
-  - slug: "arrival"
+  - slug: "modern-family"
     reason: "The connection."
-  - slug: "the-matrix"
+  - slug: "crayon-shin-chan"
     reason: "The connection."
 sources: []
 trailer_url: null

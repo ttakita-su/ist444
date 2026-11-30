@@ -26,10 +26,10 @@ author: "Twisted Takes"
 date: 2026-11-30
 discussion_question: "Prisoners asks how far you would go to protect your child. Where would you draw the line? Stick to the setup: no spoilers about the investigation or the ending."
 related_reviews:
-  - slug: "arrival"
-    reason: "Denis Villeneuve again, with another Jóhann Jóhannsson score, trading a crime story for a linguist racing to understand alien visitors. PG-13 and far gentler."
   - slug: "knives-out"
     reason: "The lighter way to spend a mystery night: a famous crime novelist dies, and a theatrical detective sorts through his feuding family's lies, with plenty of laughs. Rated PG-13."
+  - slug: "dont-say-good-luck"
+    reason: "If you need something gentler afterward: a family drama about parents and kids under pressure, told with warmth and a few laughs."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=prisoners&my=2013"
@@ -70,4 +70,4 @@ At 2 hours and 33 minutes, it's a long sit, and the mood barely lifts. There's n
 
 ## Who Should Watch
 
-Older teens and adults who like serious crime dramas and can handle a long, tense, heavy watch. If you like debating right and wrong with friends after the credits, this one will keep that conversation going. Fans of Villeneuve's later films, such as [Arrival]({{ '/reviews/arrival/' | relative_url }}), will recognize his patient, ominous style here, and film students will want to study how Deakins lights it. If you want a cozy holiday mystery, or if a story about missing children would hit too close to home, pick something lighter.
+Older teens and adults who like serious crime dramas and can handle a long, tense, heavy watch. If you like debating right and wrong with friends after the credits, this one will keep that conversation going. Fans of Villeneuve's later films, such as Arrival and Dune, will recognize his patient, ominous style here, and film students will want to study how Deakins lights it. If you want a cozy holiday mystery, or if a story about missing children would hit too close to home, pick something lighter.

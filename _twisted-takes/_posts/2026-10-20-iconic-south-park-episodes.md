@@ -25,7 +25,7 @@ A ninth grader cons Cartman out of $16.12, and Cartman sets out to get even. Tha
 
 ## "The Return of the Fellowship of the Ring to the Two Towers" (season 6, episode 13, 2002)
 
-The boys turn a simple errand, returning a rented tape, into a full Middle-earth quest, complete with a very much not-for-kids mix-up. It's a loving parody that works best if you've seen the films; our [Fellowship of the Ring review]({{ '/reviews/the-fellowship-of-the-ring/' | relative_url }}) is a good warm-up. Parker and Stone have called it one of their favorites.
+The boys turn a simple errand, returning a rented tape, into a full Middle-earth quest, complete with a very much not-for-kids mix-up. It's a loving parody that works best if you've seen the films. Parker and Stone have called it one of their favorites.
 
 ## "Casa Bonita" (season 7, episode 11, 2003)
 

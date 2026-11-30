@@ -56,7 +56,7 @@ twisted-takes/
 ├── index.html             Home page: intro, featured story, genre sections, recent articles, weekly question
 ├── reviews/index.html     Reviews page: search, genre and format filters, sorting
 ├── genres/index.html      Genre index (all genre hubs)
-├── genres/<key>.md        One hub per genre: sci-fi, true-crime, fantasy, rom-com, horror, drama, comedy
+├── genres/<key>.md        One hub per genre: fantasy, rom-com, drama, comedy, mystery-thriller
 ├── watch-next/index.html  List of Watch Next collections
 ├── articles/index.html    All blog posts and Watch Next collections, newest first
 ├── community/index.html   Weekly question, optional form, ground rules, channel links
@@ -218,16 +218,16 @@ Rules for `_config.yml`:
 Every link, image, script, canonical URL, feed entry and search request is built with Jekyll's `relative_url` (adds `baseurl`) or `absolute_url` (adds `url` + `baseurl`) filters, so these two values are the only things to change when the site moves. When you write internal links in Markdown, use the same pattern instead of typing the address:
 
 ```markdown
-[Arrival]({{ '/reviews/arrival/' | relative_url }})
+[Casper]({{ '/reviews/casper/' | relative_url }})
 ```
 
 ### Verify article URLs after publishing
 
 1. Open `https://ttakita-su.github.io/twisted-takes/`. The page should be styled (warm off-white background, burgundy links). An unstyled page means `baseurl` is wrong.
-2. Open a review directly by typing its address: `https://ttakita-su.github.io/twisted-takes/reviews/arrival/`. Refresh. It should load again with styles and images.
+2. Open a review directly by typing its address: `https://ttakita-su.github.io/twisted-takes/reviews/casper/`. Refresh. It should load again with styles and images.
 3. Click through the menu, a genre hub, a review card, the Reviews filters and a Watch Next collection.
 4. Open a page that does not exist, such as `https://ttakita-su.github.io/twisted-takes/reviews/not-a-real-movie/`. You should see the styled "That page took an unexpected twist" 404 page.
-5. On a review, view the page source (**Ctrl+U**, or **Option+Command+U** in Chrome on a Mac) and find `<link rel="canonical" href="https://ttakita-su.github.io/twisted-takes/reviews/arrival/">`. The `og:url` line should match.
+5. On a review, view the page source (**Ctrl+U**, or **Option+Command+U** in Chrome on a Mac) and find `<link rel="canonical" href="https://ttakita-su.github.io/twisted-takes/reviews/casper/">`. The `og:url` line should match.
 6. Open `https://ttakita-su.github.io/twisted-takes/sitemap.xml` and `…/feed.xml`; every address should include `/twisted-takes/`.
 7. Locally, run the static check:
 
@@ -258,7 +258,7 @@ All settings live in `_config.yml`. Restart `bundle exec jekyll serve` after edi
 | `lang`, `locale` | `"en-US"`, `"en_US"` | `<html lang>` and `og:locale`. |
 | `author` | `"Twisted Takes"` | Fallback byline. The `defaults:` block also sets `author: "Twisted Takes"` for reviews, posts and Watch Next, so credit a writer with `author:` in that file's front matter. |
 | `url`, `baseurl` | see above | The site address ([Base path](#base-path-and-article-urls)). |
-| `featured.collection`, `featured.slug` | `posts`, `five-genres-five-starting-points` | Story at the top of the home page. `collection` is `posts` or `watch_next`. If the slug is not found, the newest post is used. |
+| `featured.collection`, `featured.slug` | `posts`, `our-holiday-movie-series` | Story at the top of the home page. `collection` is `posts` or `watch_next`. If the slug is not found, the newest post is used. |
 | `social.instagram`, `.tiktok`, `.youtube` | `""` | Profile URLs. Empty hides every link to that platform ([EDITOR_GUIDE §9](EDITOR_GUIDE.md#9-add-the-social-profile-urls)). |
 | `analytics.ga4_measurement_id` | `""` | GA4 Measurement ID (`G-…`). Empty = no analytics code on any page. |
 | `community_form.url`, `.embed_url`, `.provider`, `.label` | `""`, `""`, `""`, button text | Optional external form ([EDITOR_GUIDE §11](EDITOR_GUIDE.md#11-connect-an-external-community-form)). |
@@ -316,7 +316,7 @@ All settings live in `_config.yml`. Restart `bundle exec jekyll serve` after edi
 | Event | When it fires | Parameters |
 |---|---|---|
 | `search` | Reviews page, about 1.2 s after typing stops (2+ characters), once per distinct term; also when the page opens with `?q=` from the header search | `search_term`: the normalized term (lowercase, max 60 characters) **only if it matched at least one review** and contains no `@` or 5+ digit run, otherwise `(no match)`; `results_count`: number of reviews shown |
-| `filter_genre` | A genre checkbox is checked or unchecked | `genre` (`sci-fi`, `true-crime`, `fantasy`, `rom-com`, `horror`, `drama`, `comedy`); `filter_action` (`add` or `remove`) |
+| `filter_genre` | A genre checkbox is checked or unchecked | `genre` (`fantasy`, `rom-com`, `drama`, `comedy`, `mystery-thriller`); `filter_action` (`add` or `remove`) |
 | `filter_format` | A Format option is chosen | `format` (`all`, `movie`, `tv`) |
 | `sort_reviews` | The Sort menu changes | `sort_order` (`title`, `title-desc`, `year-desc`, `year`) |
 | `share` | **Copy link** succeeds, or the device share sheet completes | `method` (`copy_link` or `native_share`); `content_type` (`review`, `article`, `collection`); `item_id` (the page's slug) |
@@ -369,15 +369,15 @@ Add UTM tags only to **external promotional links that point to the blog** (bio 
 | `utm_source` | `instagram`, `tiktok` or `youtube` |
 | `utm_medium` | `social` (GA4 groups medium `social` into the Organic Social channel) |
 | `utm_campaign` | `twisted_takes_launch` |
-| `utm_content` | Optional, to tell posts apart, e.g. `bio_link`, `arrival_review`, `week2_prompt` |
+| `utm_content` | Optional, to tell posts apart, e.g. `bio_link`, `casper_review`, `week2_prompt` |
 
 ```text
 https://ttakita-su.github.io/twisted-takes/?utm_source=instagram&utm_medium=social&utm_campaign=twisted_takes_launch&utm_content=bio_link
 https://ttakita-su.github.io/twisted-takes/?utm_source=tiktok&utm_medium=social&utm_campaign=twisted_takes_launch&utm_content=bio_link
 https://ttakita-su.github.io/twisted-takes/?utm_source=youtube&utm_medium=social&utm_campaign=twisted_takes_launch&utm_content=channel_description
-https://ttakita-su.github.io/twisted-takes/reviews/arrival/?utm_source=tiktok&utm_medium=social&utm_campaign=twisted_takes_launch&utm_content=arrival_review
-https://ttakita-su.github.io/twisted-takes/reviews/arrival/?utm_source=instagram&utm_medium=social&utm_campaign=twisted_takes_launch&utm_content=arrival_review
-https://ttakita-su.github.io/twisted-takes/reviews/arrival/?utm_source=youtube&utm_medium=social&utm_campaign=twisted_takes_launch&utm_content=arrival_review
+https://ttakita-su.github.io/twisted-takes/reviews/casper/?utm_source=tiktok&utm_medium=social&utm_campaign=twisted_takes_launch&utm_content=casper_review
+https://ttakita-su.github.io/twisted-takes/reviews/casper/?utm_source=instagram&utm_medium=social&utm_campaign=twisted_takes_launch&utm_content=casper_review
+https://ttakita-su.github.io/twisted-takes/reviews/casper/?utm_source=youtube&utm_medium=social&utm_campaign=twisted_takes_launch&utm_content=casper_review
 ```
 
 Build links with Google's [Campaign URL Builder](https://ga-dev-tools.google/campaign-url-builder/) or by editing the examples. Pages keep a clean canonical URL, so tagged links do not create duplicate pages for search engines. The Reviews page keeps `utm_` parameters in the address while visitors search and filter.
@@ -422,7 +422,7 @@ Both scripts read `url` and `baseurl` from `_config.yml` and check the built `_s
 | `--screenshots shots` | Also save full-page screenshots into `shots/` |
 | `--expect-analytics` | Require analytics requests (production build with an ID) |
 
-> `browser-check.mjs` reads its expected counts (reviews per genre, movie cards, Watch Next collections) from the built `search.json`, and the expected page background from `--color-bg` in `assets/css/main.css`, so adding reviews or collections or changing colors does not break it. It does assume the eight genre hubs (`sci-fi`, `true-crime`, `fantasy`, `rom-com`, `horror`, `drama`, `comedy`, `mystery-thriller`); add the key to `GENRES` at the top of the script if you add another genre.
+> `browser-check.mjs` reads its expected counts (reviews per genre, movie cards, Watch Next collections) from the built `search.json`, and the expected page background from `--color-bg` in `assets/css/main.css`, so adding reviews or collections or changing colors does not break it. It does assume the five genre hubs (`fantasy`, `rom-com`, `drama`, `comedy`, `mystery-thriller`); add the key to `GENRES` at the top of the script if you add another genre.
 
 ## Troubleshooting
 

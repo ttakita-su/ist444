@@ -34,10 +34,10 @@ social_posts:
     url: "https://www.youtube.com/shorts/eKrI7qkQtVg"
     label: "Our YouTube Short: Hocus Pocus, timeless Halloween classic or just nostalgia?"
 related_reviews:
-  - slug: "harry-potter-and-the-sorcerers-stone"
-    reason: "Another family fantasy where kids stumble into a world of spells the grown-ups never noticed, best watched under a blanket."
-  - slug: "the-conjuring"
-    reason: "The next step up for a spooky-season double feature: another New England October story, built for real scares instead of laughs."
+  - slug: "casper"
+    reason: "Another '90s PG family comedy set in a spooky New England town, with a friendly ghost and his three gross-out uncles instead of three witches. An easy Halloween double feature."
+  - slug: "last-christmas"
+    reason: "The Christmas stop in the holiday series Hocus Pocus kicked off on our YouTube channel: another seasonal comfort watch, this time a rom-com in London."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=hocus+pocus"

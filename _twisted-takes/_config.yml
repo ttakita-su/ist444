@@ -41,12 +41,12 @@ baseurl: "/ist444/twisted-takes"
 # The featured story at the top of the home page, chosen by hand.
 #   collection: posts | watch_next
 #   slug:       the post's file name without the date and .md
-#               (2026-10-18-five-genres-five-starting-points.md ->
-#               five-genres-five-starting-points), or a Watch Next `slug:`.
+#               (2026-11-30-our-holiday-movie-series.md ->
+#               our-holiday-movie-series), or a Watch Next `slug:`.
 # If the slug is not found, the home page falls back to the newest post.
 featured:
   collection: "posts"
-  slug: "five-genres-five-starting-points"
+  slug: "our-holiday-movie-series"
 
 # --- Social channels -------------------------------------------------------------
 # Full profile URLs, e.g. "https://www.instagram.com/yourhandle/",

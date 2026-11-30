@@ -28,8 +28,8 @@ discussion_question: "Are the Ghostly Trio the best part of Casper or the worst:
 related_reviews:
   - slug: "hocus-pocus"
     reason: "Another PG family fantasy from the '90s, set in a spooky New England town, where the supernatural is played for laughs and the rewatch feels cozy."
-  - slug: "the-conjuring"
-    reason: "A similar setup, a family in a haunted house with paranormal experts on the case, played for real scares instead of friendship. It's rated R."
+  - slug: "uptown-girls"
+    reason: "Another story about a lonely kid and an unlikely friendship, this time a very serious eight-year-old and her chaotic new nanny in Manhattan. Rated PG-13."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=casper"

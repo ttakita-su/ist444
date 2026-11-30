@@ -34,10 +34,10 @@ social_posts:
     url: "https://www.youtube.com/shorts/ZISAk17OEXI"
     label: "Our YouTube Short: why Knives Out is a Thanksgiving family pick"
 related_reviews:
-  - slug: "crazy-rich-asians"
-    reason: "Another staggeringly rich family sizing up who belongs at a big gathering, played for romance and glamour instead of suspicion."
-  - slug: "get-out"
-    reason: "Swap the whodunit for horror: a rich family's secluded home, where blunt satire and nervous laughs put every polite chat on edge. Rated R and far scarier."
+  - slug: "prisoners"
+    reason: "Same shelf, opposite mood: a missing-person case that begins on Thanksgiving, played for dread instead of laughs. Rated R and far heavier."
+  - slug: "modern-family"
+    reason: "Another patriarch's sprawling clan of grown kids, in-laws and grandkids with opinions about each other, played for sitcom laughs instead of suspicion."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=knives+out"

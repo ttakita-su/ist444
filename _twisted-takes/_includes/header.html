@@ -17,6 +17,8 @@
   <nav id="site-nav" class="site-nav" aria-label="Main">
     <ul class="site-nav__list wrap">
       {%- for item in site.data.navigation %}
+        {%- comment -%} Watch Next stays out of the menu until a collection exists. {%- endcomment -%}
+        {%- if item.url == "/watch-next/" and site.watch_next.size == 0 -%}{%- continue -%}{%- endif -%}
         {%- assign nav_state = "" -%}
         {%- if page.url == item.url -%}
           {%- assign nav_state = "page" -%}

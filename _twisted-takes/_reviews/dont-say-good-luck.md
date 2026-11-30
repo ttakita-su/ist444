@@ -26,10 +26,10 @@ author: "Twisted Takes"
 date: 2026-10-20
 discussion_question: "Sophie's mom wants to keep her illness quiet for as long as she can. Is that protecting her family, or only postponing the hard part?"
 related_reviews:
-  - slug: "10-things-i-hate-about-you"
-    reason: "Another high school story about a teenager and a parent trying hard to protect her, with a showstopping musical moment of its own."
-  - slug: "spirited-away"
-    reason: "Another coming-of-age story about a girl who has to grow up fast when her family is knocked off course, and finds her nerve by working hard."
+  - slug: "karate-kid-legends"
+    reason: "Another coming-of-age story about a teen working toward one big performance, with a karate tournament in place of a school musical, and more fights than songs."
+  - slug: "uptown-girls"
+    reason: "A lighter drama about a kid who acts far older than her age, paired with a chaotic new nanny who acts far younger."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=don%27t+say+good+luck"

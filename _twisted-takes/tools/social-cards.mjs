@@ -9,7 +9,7 @@
 //   npm install
 //   npx playwright install chromium
 //   npm run social-cards            # every review, post and Watch Next page
-//   npm run social-cards -- arrival # only files whose name contains "arrival"
+//   npm run social-cards -- casper  # only files whose name contains "casper"
 //
 // A card is written only for documents whose `social_image` points into
 // /assets/images/social/. Set `social_image: null` to use the site default.

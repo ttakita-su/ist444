@@ -30,10 +30,10 @@ author: "Twisted Takes"
 date: 2026-10-20
 discussion_question: "Is South Park at its best when it goes after a president, or when it goes after whatever kids are doing on their phones this week?"
 related_reviews:
-  - slug: "get-out"
-    reason: "Another sharp social satire that finds its biggest laughs, and its nastiest bite, in what people would rather not say out loud."
-  - slug: "10-things-i-hate-about-you"
-    reason: "A school where popularity is a full-contact sport; aura battles and mogging are just the 2026 version of the cafeteria pecking order."
+  - slug: "crayon-shin-chan"
+    reason: "Another animated kid who says exactly what adults won't, though Shin-chan aims his chaos at his own family instead of at the news."
+  - slug: "modern-family"
+    reason: "The family-sitcom opposite: a TV-PG mockumentary where the satire is gentle and most arguments end in a group hug."
 sources:
   - label: "Season 29 premiere and schedule (Comedy Central / South Park Studios)"
     url: "https://southpark.cc.com/news/sr1hsu/south-park-s-29th-season-to-premiere-wednesday-september-16th"

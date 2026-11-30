@@ -26,10 +26,10 @@ author: "Twisted Takes"
 date: 2026-11-30
 discussion_question: "If you could train with only one of Li's teachers, would you pick Mr. Han's kung fu or Daniel LaRusso's karate, and why?"
 related_reviews:
-  - slug: "the-matrix"
-    reason: "A newcomer gets kung fu training and a mentor who tests him in the sparring ring, in a cyberpunk world of hackers and agents. Yuen Woo-ping's fights have real snap. Rated R and much darker."
-  - slug: "harry-potter-and-the-sorcerers-stone"
-    reason: "A new kid starts over at an unfamiliar school, where a stacked cast of grown-up actors plays the teachers who guide him. Rated PG, with magic in place of martial arts."
+  - slug: "dont-say-good-luck"
+    reason: "Another teenager working toward one big performance at a new stage of life, with a school musical in place of a karate tournament and more songs than fights."
+  - slug: "uptown-girls"
+    reason: "Another New York story built around an unlikely teacher-and-student pair, with a chaotic nanny and a very serious eight-year-old instead of kung fu."
 sources:
   - label: "Official film page, synopsis, poster and MPA rating (Sony Pictures)"
     url: "https://www.sonypictures.com/movies/karatekidlegends"

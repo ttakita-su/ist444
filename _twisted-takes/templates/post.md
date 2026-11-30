@@ -17,4 +17,4 @@ discussion_question: "Optional question shown at the end of the article."
 ---
 
 Write the article in Markdown. Link to reviews like this:
-[Arrival]({{ '/reviews/arrival/' | relative_url }})
+[Casper]({{ '/reviews/casper/' | relative_url }})

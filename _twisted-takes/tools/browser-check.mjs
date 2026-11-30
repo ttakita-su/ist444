@@ -61,7 +61,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const u = (p) => origin + base + p;
 
 // The genre hubs, in the order of _data/genres.yml. Add a key here when you add a genre.
-const GENRES = ['sci-fi', 'true-crime', 'fantasy', 'rom-com', 'horror', 'drama', 'comedy', 'mystery-thriller'];
+const GENRES = ['fantasy', 'rom-com', 'drama', 'comedy', 'mystery-thriller'];
 
 // Expected counts come from the built search index, so adding reviews later does not break the checks.
 const index = JSON.parse(readFileSync(join(siteDir, 'search.json'), 'utf8'));
@@ -154,7 +154,7 @@ await check('Every card link on the home page loads its own review page', async 
 });
 
 await check('Review page loads directly (refresh-safe) with labels, facts, related links and copy-link feedback', async () => {
-  const { page, response } = await open(desktop, '/reviews/arrival/');
+  const { page, response } = await open(desktop, '/reviews/hocus-pocus/');
   assert(response.status() === 200, `status ${response.status()}`);
   assert(await page.locator('h1').count() === 1, 'expected one h1');
   assert(await page.locator('.site-nav [aria-current]').textContent() === 'Reviews', 'Reviews not marked current');
@@ -184,22 +184,22 @@ async function visibleCount(page) {
 await check('Reviews: search, combined filters, sorting, URL state, clear filters', async () => {
   const { page } = await open(desktop, '/reviews/');
   const total = await page.locator('[data-catalog-item]').count();
-  assert(total >= 20, `expected 20+ reviews, found ${total}`);
+  assert(total > 1 && total === reviewsIn(), `expected ${reviewsIn()} reviews, found ${total}`);
   assert(await visibleCount(page) === total, 'not all reviews visible initially');
   assert(await page.locator('[data-catalog-controls]').isVisible(), 'controls hidden');
 
-  await page.fill('#catalog-q', 'documentary');
-  await page.waitForFunction(() => location.search.includes('q=documentary'));
+  await page.fill('#catalog-q', 'christmas');
+  await page.waitForFunction(() => location.search.includes('q=christmas'));
   const docs = await visibleCount(page);
-  assert(docs > 0 && docs < total, `search "documentary" showed ${docs}`);
-  assert((await page.locator('#catalog-count').innerText()).includes('documentary'), 'count does not mention the query');
+  assert(docs > 0 && docs < total, `search "christmas" showed ${docs}`);
+  assert((await page.locator('#catalog-count').innerText()).includes('christmas'), 'count does not mention the query');
 
   await page.fill('#catalog-q', '');
-  await page.check('input[name="genre"][value="horror"]');
-  await page.check('input[name="genre"][value="sci-fi"]');
-  await page.waitForFunction(() => location.search.includes('genre=horror') && location.search.includes('genre=sci-fi'));
-  const expectHS = reviewsIn('horror') + reviewsIn('sci-fi');
-  assert(await visibleCount(page) === expectHS, `horror + sci-fi should show ${expectHS}`);
+  await page.check('input[name="genre"][value="fantasy"]');
+  await page.check('input[name="genre"][value="mystery-thriller"]');
+  await page.waitForFunction(() => location.search.includes('genre=fantasy') && location.search.includes('genre=mystery-thriller'));
+  const expectHS = reviewsIn('fantasy') + reviewsIn('mystery-thriller');
+  assert(await visibleCount(page) === expectHS, `fantasy + mystery-thriller should show ${expectHS}`);
 
   await page.selectOption('#catalog-sort', 'year-desc');
   const years = await page.locator('[data-catalog-item]:not([hidden])').evaluateAll((els) => els.map((e) => +e.dataset.year));
@@ -260,12 +260,12 @@ await check(`Genre hubs: ${GENRES.length} pages, every movie and TV review, link
     assert(await page.locator('.discuss__question').count() === 1, `${key}: discussion question missing`);
     assert(await page.locator('.site-nav [aria-current]').textContent() === 'Genres', `${key}: Genres not current`);
     await noOverflow(page, key);
-    if (key === 'true-crime') await shot(page, 'genre-desktop');
+    if (key === 'mystery-thriller') await shot(page, 'genre-desktop');
     await page.close();
   }
 });
 
-await check('Watch Next: three collections with working pick links', async () => {
+await check('Watch Next: every collection listed, with working pick links (an empty list is allowed)', async () => {
   const { page } = await open(desktop, '/watch-next/');
   const links = await page.locator('.collection-card .card__link').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   assert(links.length === collectionCount, `expected ${collectionCount} collections, found ${links.length}`);
@@ -315,10 +315,10 @@ await check('Phone (375px): menu toggle, no horizontal overflow on key pages', a
   await noOverflow(page, 'home (phone)');
   await shot(page, 'home-phone');
   await page.close();
-  for (const p of ['/reviews/', '/reviews/the-fellowship-of-the-ring/', '/reviews/the-hatchet-wielding-hitchhiker/', '/genres/', '/genres/true-crime/', '/watch-next/', '/watch-next/pick-your-next-movie-by-mood/', '/articles/', '/about/', '/community/', '/privacy/', '/404.html']) {
+  for (const p of ['/reviews/', '/reviews/hocus-pocus/', '/reviews/prisoners/', '/reviews/modern-family/', '/genres/', '/genres/mystery-thriller/', '/watch-next/', '/articles/', '/articles/2026/11/our-holiday-movie-series/', '/about/', '/community/', '/privacy/', '/404.html']) {
     const { page: pg } = await open(phone, p);
     await noOverflow(pg, `${p} (phone)`);
-    if (p === '/reviews/the-fellowship-of-the-ring/') await shot(pg, 'review-phone');
+    if (p === '/reviews/hocus-pocus/') await shot(pg, 'review-phone');
     if (p === '/reviews/') await shot(pg, 'reviews-phone');
     await pg.close();
   }
@@ -326,39 +326,48 @@ await check('Phone (375px): menu toggle, no horizontal overflow on key pages', a
 
 const narrow = await newContext({ viewport: { width: 320, height: 640 } });
 await check('Narrow phone (320px): no horizontal overflow', async () => {
-  for (const p of ['/', '/reviews/', '/reviews/american-murder-the-family-next-door/', '/community/']) {
+  for (const p of ['/', '/reviews/', '/reviews/white-chicks/', '/community/']) {
     const { page } = await open(narrow, p);
     await noOverflow(page, `${p} (320px)`);
     await page.close();
   }
 });
 
+// Card tops in the home genre section with the most cards, so the grid check
+// sees a full row whichever genre comes first.
+async function biggestGenreRow(page) {
+  return page.locator('.home-genre').evaluateAll((sections) => {
+    const best = sections.map((s) => [...s.querySelectorAll('.card')]).sort((a, b) => b.length - a.length)[0] || [];
+    return best.map((e) => Math.round(e.getBoundingClientRect().top));
+  });
+}
+
 const tablet = await newContext({ viewport: { width: 820, height: 1100 } });
 await check('Tablet (820px): two cards per row', async () => {
   const { page } = await open(tablet, '/');
-  const lefts = await page.locator('.home-genre').first().locator('.card').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  const lefts = await biggestGenreRow(page);
   const firstRow = lefts.filter((t) => t === lefts[0]).length;
-  assert(firstRow === 2, `expected 2 cards in the first row, found ${firstRow}`);
+  assert(firstRow === Math.min(2, lefts.length), `expected ${Math.min(2, lefts.length)} cards in the first row, found ${firstRow}`);
   await noOverflow(page, 'home (tablet)');
   await page.close();
 });
 
 await check('Desktop (1280px): four cards per row', async () => {
   const { page } = await open(desktop, '/');
-  const tops = await page.locator('.home-genre').first().locator('.card').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  const tops = await biggestGenreRow(page);
   const firstRow = tops.filter((t) => t === tops[0]).length;
-  assert(firstRow === 4, `expected 4 cards in the first row, found ${firstRow}`);
+  assert(firstRow === Math.min(4, tops.length), `expected ${Math.min(4, tops.length)} cards in the first row, found ${firstRow}`);
   await page.close();
 });
 
 const noJs = await newContext({ javaScriptEnabled: false });
 await check('Without JavaScript: reviews listed, navigation visible, share link shown', async () => {
   const { page } = await open(noJs, '/reviews/');
-  assert(await page.locator('[data-catalog-item]').count() >= 20, 'reviews not listed');
+  assert(await page.locator('[data-catalog-item]').count() === reviewsIn(), 'reviews not listed');
   assert(!(await page.locator('[data-catalog-controls]').isVisible()), 'non-working controls visible without JS');
   assert(await page.locator('#site-nav').isVisible(), 'nav hidden without JS');
   await page.close();
-  const { page: review } = await open(noJs, '/reviews/get-out/');
+  const { page: review } = await open(noJs, '/reviews/hocus-pocus/');
   assert(await review.locator('.share__input').isVisible(), 'share fallback field not visible without JS');
   assert(!(await review.locator('[data-share-copy]').isVisible()), 'copy button visible without JS');
   await review.close();

@@ -26,10 +26,10 @@ author: "Twisted Takes"
 date: 2026-11-30
 discussion_question: "Is White Chicks funniest when it's roasting rich high society, or when it's roasting the two brothers trying to fake their way through it?"
 related_reviews:
-  - slug: "how-to-lose-a-guy-in-10-days"
-    reason: "Another early-2000s PG-13 comedy where you're in on the con from the start, and the fun is watching someone keep up an exhausting act."
-  - slug: "get-out"
-    reason: "Another Black outsider reading the room in a rich white world, with the tension played for dread instead of slapstick. Rated R and far scarier."
+  - slug: "uptown-girls"
+    reason: "Same early-2000s era and the same world of heiresses and high society, played for heart instead of farce: a broke party girl takes a job as a nanny."
+  - slug: "knives-out"
+    reason: "Another comedy that skewers the very rich, with a whodunit at a wealthy family's estate instead of an undercover kidnapping case. Rated PG-13."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=white+chicks"

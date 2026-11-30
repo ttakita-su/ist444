@@ -36,8 +36,8 @@ social_posts:
 related_reviews:
   - slug: "hocus-pocus"
     reason: "Another seasonal comfort watch, Halloween in Salem instead of Christmas in London, with its own big question: real classic, or mostly nostalgia?"
-  - slug: "crazy-rich-asians"
-    reason: "More Henry Golding and Michelle Yeoh, this time with Yeoh as a formidable matriarch, in a glossier rom-com where Singapore gets dressed up the way London does here."
+  - slug: "uptown-girls"
+    reason: "Another lovable big-city mess finding her feet: a broke Manhattan heiress becomes nanny to a very serious eight-year-old, in a sweet, sincere early-2000s dramedy."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=last+christmas"

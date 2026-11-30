@@ -29,12 +29,11 @@ Because a take gets more interesting when it bends a little. "Twisted" stands fo
 
 ## What you'll find here
 
-- [Reviews]({{ '/reviews/' | relative_url }}) across five launch genres: Sci-Fi, True Crime, Fantasy, Rom-Com and Horror
+- [Reviews]({{ '/reviews/' | relative_url }}) of movies and TV series, many of them first covered in our short videos
 - [Genre hubs]({{ '/genres/' | relative_url }}) for exploring one corner at a time
-- [Watch Next]({{ '/watch-next/' | relative_url }}) collections that start from a film you liked and point you somewhere new
 - Discussion prompts at the end of reviews and posts
 
-We're starting with movies. TV reviews are planned.
+Movies and TV series share the same genre pages.
 
 ## A few ground rules
 

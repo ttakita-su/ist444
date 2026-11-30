@@ -32,8 +32,8 @@ discussion_question: "Is Shin-chan the worst-behaved kid on TV, or just the most
 related_reviews:
   - slug: "south-park-season-29"
     reason: "Another animated kid who says exactly what adults won't, though South Park aims its chaos at the news and Shin-chan aims his at his own family."
-  - slug: "spirited-away"
-    reason: "Japanese animation from the other end of the spectrum: a young heroine, grown-ups who don't have it together and a big heart under the strangeness."
+  - slug: "modern-family"
+    reason: "Another long-running family comedy you can start almost anywhere, about loving, worn-out households who yell more than they mean it, filmed as a live-action mockumentary."
 sources:
   - label: "Shin-Ei Animation: Crayon Shin-chan (official studio page, Japanese)"
     url: "https://shin-ei-animation.jp/works/shinchan/"

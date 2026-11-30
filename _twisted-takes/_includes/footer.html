@@ -10,7 +10,9 @@
       <ul>
         <li><a href="{{ '/reviews/' | relative_url }}">All reviews</a></li>
         <li><a href="{{ '/genres/' | relative_url }}">Genres</a></li>
+        {%- if site.watch_next.size > 0 %}
         <li><a href="{{ '/watch-next/' | relative_url }}">Watch Next</a></li>
+        {%- endif %}
         <li><a href="{{ '/articles/' | relative_url }}">Articles</a></li>
         <li><a href="{{ '/about/' | relative_url }}">About</a></li>
         <li><a href="{{ '/community/' | relative_url }}">Community</a></li>
@@ -37,6 +39,6 @@
   </div>
   <div class="wrap site-footer__base">
     <p>{% include privacy-summary.html %} <a href="{{ '/privacy/' | relative_url }}">Privacy notice</a></p>
-    <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }}. Most cover art is original Twisted Takes artwork; official posters and key art are credited on each review and belong to their owners, as do film and series titles.</p>
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }}. Review covers use official posters and key art, credited on each review; they belong to their owners, as do film and series titles. Article artwork is original.</p>
   </div>
 </footer>

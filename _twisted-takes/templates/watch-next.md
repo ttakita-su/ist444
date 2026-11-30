@@ -14,11 +14,11 @@ editorial_status: "sample"
 author: "Twisted Takes"
 date: 2026-10-26
 picks:                                  # review slugs, in the order discussed; shown as cards
-  - slug: "arrival"
+  - slug: "casper"
     reason: "Under 25 words: the specific connection."
 discussion_question: "Optional closing question."
 ---
 
 Introduce the collection, then give each pick its own short section explaining
 the connection (theme, pace, style, mood), not a plot summary. Link each pick:
-[Arrival]({{ '/reviews/arrival/' | relative_url }})
+[Casper]({{ '/reviews/casper/' | relative_url }})
