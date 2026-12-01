@@ -29,7 +29,7 @@ related_reviews:
   - slug: "uptown-girls"
     reason: "Same early-2000s era and the same world of heiresses and high society, played for heart instead of farce: a broke party girl takes a job as a nanny."
   - slug: "knives-out"
-    reason: "Another comedy that skewers the very rich, with a whodunit at a wealthy family's estate instead of an undercover kidnapping case. Rated PG-13."
+    reason: "Another movie that skewers the very rich, this time a witty whodunit at a wealthy family's estate instead of an undercover kidnapping case. Also PG-13."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=white+chicks"

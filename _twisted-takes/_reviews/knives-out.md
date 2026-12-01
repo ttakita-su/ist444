@@ -35,9 +35,9 @@ social_posts:
     label: "Our YouTube Short: why Knives Out is a Thanksgiving family pick"
 related_reviews:
   - slug: "prisoners"
-    reason: "Same shelf, opposite mood: a missing-person case that begins on Thanksgiving, played for dread instead of laughs. Rated R and far heavier."
+    reason: "Same shelf, opposite mood: two young girls go missing on Thanksgiving, and the case is played for dread instead of laughs. Rated R, with disturbing violence, and far heavier."
   - slug: "modern-family"
-    reason: "Another patriarch's sprawling clan of grown kids, in-laws and grandkids with opinions about each other, played for sitcom laughs instead of suspicion."
+    reason: "Another patriarch at the head of a big, opinionated family, this time spread across three households in a mostly TV-PG mockumentary sitcom, where the only crimes are Phil's puns."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=knives+out"

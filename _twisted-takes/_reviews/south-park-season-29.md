@@ -31,9 +31,9 @@ date: 2026-10-20
 discussion_question: "Is South Park at its best when it goes after a president, or when it goes after whatever kids are doing on their phones this week?"
 related_reviews:
   - slug: "crayon-shin-chan"
-    reason: "Another animated kid who says exactly what adults won't, though Shin-chan aims his chaos at his own family instead of at the news."
+    reason: "A gentler animated troublemaker: a shameless five-year-old in a suburb outside Tokyo, whose chaos lands on his worn-out parents instead of the news. Still rude, with a much softer heart."
   - slug: "modern-family"
-    reason: "The family-sitcom opposite: a TV-PG mockumentary where the satire is gentle and most arguments end in a group hug."
+    reason: "The family-sitcom opposite: a mockumentary about three related households where the jokes are gentle and most episodes end in a group hug. Mostly TV-PG."
 sources:
   - label: "Season 29 premiere and schedule (Comedy Central / South Park Studios)"
     url: "https://southpark.cc.com/news/sr1hsu/south-park-s-29th-season-to-premiere-wednesday-september-16th"

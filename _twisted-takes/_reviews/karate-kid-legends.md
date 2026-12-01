@@ -27,9 +27,9 @@ date: 2026-11-30
 discussion_question: "If you could train with only one of Li's teachers, would you pick Mr. Han's kung fu or Daniel LaRusso's karate, and why?"
 related_reviews:
   - slug: "dont-say-good-luck"
-    reason: "Another teenager working toward one big performance at a new stage of life, with a school musical in place of a karate tournament and more songs than fights."
+    reason: "Another teenager with one big performance on the calendar, a school musical instead of a karate tournament, while her mom's cancer comes back at home. More songs than fights, and gentler and funnier than it sounds."
   - slug: "uptown-girls"
-    reason: "Another New York story built around an unlikely teacher-and-student pair, with a chaotic nanny and a very serious eight-year-old instead of kung fu."
+    reason: "Another New York story about an unlikely pair with a lot to teach each other: a chaotic nanny and a very serious eight-year-old instead of a new kid and his kung fu teachers. Also PG-13, with more heart than action."
 sources:
   - label: "Official film page, synopsis, poster and MPA rating (Sony Pictures)"
     url: "https://www.sonypictures.com/movies/karatekidlegends"

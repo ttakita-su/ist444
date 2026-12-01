@@ -572,7 +572,7 @@ main:focus { outline: none; }
 .genre-strip { margin-bottom: 3.5rem; }
 .genre-strip__list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1.5rem;
   margin: 0;
   padding: 0;
@@ -591,7 +591,11 @@ main:focus { outline: none; }
 .genre-strip__count a { color: var(--genre-accent); }
 
 @media (max-width: 1100px) { .genre-strip__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 700px)  { .genre-strip__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px)  {
+  .genre-strip__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd genre out spans the row instead of sitting alone in one column. */
+  .genre-strip__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 @media (max-width: 420px)  { .genre-strip__list { grid-template-columns: 1fr; } }
 
 .home-genre { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
@@ -877,7 +881,7 @@ details.spoiler > :last-child { margin-bottom: 1rem; }
 .genre-links { margin-top: 3rem; }
 .genre-links__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.25rem;
   margin: 0;
   padding: 0;
@@ -1031,7 +1035,7 @@ details.spoiler > :last-child { margin-bottom: 1rem; }
 .weekly__question { margin: 0 0 0.75rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); line-height: 1.25; }
 .weekly__context, .weekly__related, .weekly__where { margin: 0 0 0.75rem; }
 
-.community h2 { font-size: 1.625rem; }
+.community main h2 { font-size: 1.625rem; }
 .guidelines, .channels, .community-form { margin: 0 0 2.5rem; }
 .guidelines__list { padding-left: 1.25rem; }
 .guidelines__list li { margin: 0 0 0.75rem; }

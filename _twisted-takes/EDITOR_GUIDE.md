@@ -10,7 +10,7 @@ How to write, edit, approve and publish content on Twisted Takes. Setup, local p
 | 2 | Publish with GitHub Pages | [README: Publish with GitHub Pages](README.md#publish-with-github-pages) |
 | 3 | Set the base path and verify article URLs | [README: Base path and article URLs](README.md#base-path-and-article-urls) |
 | 4 | Change colors, logo, homepage feature, tagline | [4. Brand](#4-brand-colors-logo-featured-story-tagline) |
-| 5 | Edit one review, or add a fifth movie to a genre | [5a. Edit a review](#5a-edit-an-existing-review), [5b. Add a fifth movie](#5b-add-a-fifth-movie-to-a-genre) |
+| 5 | Edit one review, or add a movie to a genre | [5a. Edit a review](#5a-edit-an-existing-review), [5b. Add a movie](#5b-add-a-movie-to-a-genre) |
 | 6 | Add a TV review without redesigning anything | [6. Add a TV review](#6-add-a-tv-review) |
 | 7 | Add a blog post or a recommendation collection | [7a. Blog post](#7a-add-a-blog-post), [7b. Watch Next collection](#7b-add-a-watch-next-recommendation-collection) |
 | 8 | Replace cover art and credit it | [8. Cover art](#8-replace-cover-art-and-credit-it) |
@@ -198,12 +198,12 @@ The tagline appears in several places; change all of them:
 3. Do not change `slug` or the file name unless you mean to change the address; other files (related reviews, Watch Next picks, the weekly prompt) refer to the slug.
 4. Commit, wait for the build, and check the page.
 
-## 5b. Add a fifth movie to a genre
+## 5b. Add a movie to a genre
 
 1. Pick the slug: the title in lowercase with hyphens, e.g. `past-lives`.
 2. Copy `templates/review-movie.md` to `_reviews/past-lives.md`.
 3. Fill in every field (see the [reference](#review-front-matter-reference)). Set `primary_genre` to the genre key, `slug: "past-lives"`, `editorial_status: "sample"` until it is approved, and `date` to today or the planned publish date.
-4. Cover art: add your own 800×1000 artwork at `assets/images/covers/past-lives.svg` (or `.jpg`/`.webp`) and set `image`, `image_alt`, `image_credit`. If the art is not ready, use `image: "/assets/images/covers/placeholder.svg"` so nothing shows a broken image.
+4. Cover art: save one official poster or key art image ([section 8](#8-replace-cover-art-and-credit-it)), or your own 800×1000 artwork, at `assets/images/covers/past-lives.jpg` (or `.webp`/`.svg`) and set `image`, `image_alt`, `image_credit`. If the art is not ready, use `image: "/assets/images/covers/placeholder.svg"` so nothing shows a broken image.
 5. Write the body under the template headings. Delete the commented-out spoiler block unless you need it.
 6. Optional: generate its link-preview image ([Social preview images](#social-preview-images)), or set `social_image: null`.
 7. Preview locally or commit and check the live page.
@@ -212,7 +212,7 @@ What updates automatically:
 
 | Place | What it shows |
 |---|---|
-| Home page genre section | Every review in the genre, movies and TV, oldest first (a fifth card wraps to a new row) |
+| Home page genre section | Every review in the genre, movies and TV, oldest first |
 | Home "Pick a genre" strip | Movie review count for the genre, plus a TV count once TV reviews exist |
 | Genre hub (`/genres/<key>/`) | Every movie in "<Genre> movies", oldest first |
 | Genres index (`/genres/`) | Every title as a link; **only the first 4 covers** by release year |
@@ -221,9 +221,9 @@ What updates automatically:
 
 Update by hand:
 
-- The genre hub's intro and `description` in `genres/<key>.md`; both name the current four films.
+- The genre hub's intro and `description` in `genres/<key>.md`; both name every film in the genre.
 - Optional: link the new review from other reviews' `related_reviews`, a Watch Next collection or the weekly prompt.
-- If you run `tools/browser-check.mjs`, update its launch-specific counts ([README note](README.md#verification-tools)).
+- If you rename or remove a review that `tools/browser-check.mjs` opens by name (hocus-pocus, prisoners, modern-family, white-chicks), update its page list ([README note](README.md#verification-tools)).
 
 ## Spoiler sections
 
@@ -231,7 +231,7 @@ Use only when a review must discuss an ending or twist. Put it at the end of the
 
 ```markdown
 <details class="spoiler" markdown="1">
-<summary>Spoiler section: the ending of Get Out</summary>
+<summary>Spoiler section: the ending of Knives Out</summary>
 
 Paragraphs about the ending go here. Markdown works inside.
 
@@ -252,7 +252,7 @@ TV reviews use the same folder, layout and design as movies.
 
 What happens automatically: the review page shows "TV review", ", season 1" after the title and the Created by / Network / Season rows. The Reviews page **Format → TV** filter lists it instead of the "TV reviews are on the way" message, and the page intro adds the TV count. The genre hub's "<Genre> TV" section shows the card instead of its placeholder note. Cards show "· TV" and "Season 1". Search includes it.
 
-The home page genre sections list movies **and** TV, oldest first, so a genre whose only review is a TV show (Comedy, with South Park) still has a card there. To go back to movies only, add `| where: "media_type", "movie"` to this line in `index.html`:
+The home page genre sections list movies **and** TV, oldest first, so a genre whose only reviews are TV shows still has cards there. To go back to movies only, add `| where: "media_type", "movie"` to this line in `index.html`:
 
 ```liquid
 {%- assign genre_movies = site.reviews | where: "primary_genre", genre.key | sort: "year" %}
@@ -277,9 +277,9 @@ A post dated in the future stays hidden until the first build on or after that d
    ```yaml
    picks:
      - slug: "hocus-pocus"
-       reason: "A quiet puzzle built on language, for viewers who liked the thinking more than the explosions."
+       reason: "Three witches, Salem and Halloween night: the cozy spooky-season pick."
      - slug: "casper"
-       reason: "Another world with its own rules, explored at a gentle pace."
+       reason: "A friendly ghost in a haunted Maine mansion, for a gentler double feature."
    ```
 
 4. Write an introduction and one short section per pick, linking each review.
@@ -287,7 +287,7 @@ A post dated in the future stays hidden until the first build on or after that d
 
 ## 8. Replace cover art and credit it
 
-Every review cover in `assets/images/covers/` is an **official poster or key art** image, which the team decided to use as fair use for criticism and identification (Modern Family uses only the show's logo, because its official art shows later-season characters). `placeholder.svg` is the fallback for a review whose art isn't ready. The footer says covers are mostly original and that official art is credited on each review.
+Every review cover in `assets/images/covers/` is an **official poster or key art** image, which the team decided to use as fair use for criticism and identification (Modern Family uses only the show's logo, because its official art shows later-season characters). `placeholder.svg` is the fallback for a review whose art isn't ready. The footer says review covers are official posters and key art, credited on each review.
 
 Allowed:
 
@@ -384,9 +384,9 @@ Other services (Microsoft Forms, Tally, …): put the public link in `url` and t
 
 ## 12. Review and approve sample content
 
-All launch reviews, posts and Watch Next collections were written as starter text and carry `editorial_status: "sample"`. While a file says anything other than `"approved"` (exact spelling, lowercase):
+New reviews, posts and Watch Next collections start as draft text and carry `editorial_status: "sample"`. While a file says anything other than `"approved"` (exact spelling, lowercase):
 
-- the page shows a yellow notice: "**Sample review.**" (reviews) or "**Sample article.**" (posts and collections) "This is starter text written to launch Twisted Takes. The team has not yet reviewed it or approved it as its own opinion.";
+- the page shows a yellow notice: "**Sample review.**" (reviews) or "**Sample article.**" (posts and collections) "This is draft text. The team has not yet reviewed it or approved it as its own opinion.";
 - review cards show a "Sample review" line; article and collection cards and the home page feature show "Sample article".
 
 Setting `editorial_status: "approved"` removes all of them. Nothing else changes.
@@ -403,7 +403,7 @@ Setting `editorial_status: "approved"` removes all of them. Nothing else changes
 8. Check `image_credit` is accurate and the cover is original or permitted.
 9. Set `editorial_status: "approved"`, commit, and check the live page: the notice and card labels are gone.
 
-When the first ratings go live, update the About page sentence "Our launch reviews have not been rated yet…" in `about/index.md`. When nothing is marked Sample any more, you can delete the "About 'Sample' labels" section there too.
+When the first ratings go live, update the About page sentence "Our reviews have not been rated yet…" in `about/index.md`. When nothing is marked Sample any more, you can delete the "About 'Sample' labels" section there too.
 
 ## Weekly prompt
 

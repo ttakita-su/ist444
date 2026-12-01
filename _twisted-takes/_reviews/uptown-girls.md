@@ -29,7 +29,7 @@ related_reviews:
   - slug: "last-christmas"
     reason: "Another lovable big-city mess in a sweet, sincere movie: Emilia Clarke's flaky, self-sabotaging Christmas-shop elf in London instead of a broke Manhattan heiress."
   - slug: "white-chicks"
-    reason: "Same early-2000s era and the same glossy world of heiresses and high society, played as broad farce: two FBI agent brothers go undercover as socialites."
+    reason: "Same early-2000s era and the same glossy world of heiresses and high society, played as loud, much cruder farce: two FBI agent brothers go undercover as socialites."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=uptown+girls"

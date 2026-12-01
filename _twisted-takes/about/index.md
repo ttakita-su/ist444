@@ -7,7 +7,7 @@ lede: "A student team that reviews movies and TV, argues about them in good fait
 
 ## What we do
 
-Twisted Takes reviews and discusses movies and TV across five genres: [Fantasy]({{ '/genres/fantasy/' | relative_url }}), [Rom-Com]({{ '/genres/rom-com/' | relative_url }}), [Drama]({{ '/genres/drama/' | relative_url }}), [Comedy]({{ '/genres/comedy/' | relative_url }}) and [Mystery & Thriller]({{ '/genres/mystery-thriller/' | relative_url }}). Many of the titles we review start as short videos on our Instagram, TikTok and YouTube channels, and movies and TV series share the same genre pages.
+Twisted Takes reviews and discusses movies and TV across five genres: [Fantasy]({{ '/genres/fantasy/' | relative_url }}), [Rom-Com]({{ '/genres/rom-com/' | relative_url }}), [Drama]({{ '/genres/drama/' | relative_url }}), [Comedy]({{ '/genres/comedy/' | relative_url }}) and [Mystery & Thriller]({{ '/genres/mystery-thriller/' | relative_url }}). Movies and TV series share the same genre pages, and when one of our short videos covers a title, its review links to it.
 
 Our goal is simple: help people discover entertainment worth their time, and put different opinions side by side so you can decide for yourself.
 
@@ -17,7 +17,7 @@ We share an interest in entertainment, and in the conversations it starts: the g
 
 ## Why “Twisted”?
 
-“Twisted” is about perspective. We like looking at a familiar title from a different angle, and we like recommendations you might not expect: the documentary that plays like a thriller, the animated film for people who “don’t do” animation.
+“Twisted” is about perspective. We like looking at a familiar title from a different angle, and we like recommendations you might not expect: the whodunit for someone who swears they only watch rom-coms, the animated show for people who “don’t do” animation.
 
 ## How the blog fits with our channels
 
@@ -50,8 +50,8 @@ Reviews can carry an optional editorial rating from one to five stars. It reflec
 {%- endfor %}
 </dl>
 
-Our launch reviews have not been rated yet, so they show “Not yet rated.” A rating appears only once the team has agreed on one.
+Our reviews have not been rated yet, so they show “Not yet rated.” A rating appears only once the team has agreed on one.
 
 ## About “Sample” labels
 
-Some launch reviews and articles are marked **Sample**. That text was written to get the site started, and the team is still reviewing it. When a piece has been edited and approved as the team’s own opinion, the label comes off.
+Reviews and articles marked **Sample** are drafts the team is still reviewing. When a piece has been edited and approved as the team’s own opinion, the label comes off.

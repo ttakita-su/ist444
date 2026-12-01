@@ -29,7 +29,7 @@ related_reviews:
   - slug: "knives-out"
     reason: "The lighter way to spend a mystery night: a famous crime novelist dies, and a theatrical detective sorts through his feuding family's lies, with plenty of laughs. Rated PG-13."
   - slug: "dont-say-good-luck"
-    reason: "If you need something gentler afterward: a family drama about parents and kids under pressure, told with warmth and a few laughs."
+    reason: "Something gentler for afterward, with its own question about protecting your kids: a theater kid lands the lead in her school musical just as her mom's cancer comes back. Rated PG-13, warm and often funny."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=prisoners&my=2013"

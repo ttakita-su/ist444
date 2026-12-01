@@ -43,18 +43,16 @@ layout: default
     {%- endif %}
   </section>
 
+  {%- if genre_tv.size > 0 %}
   <section class="wrap genre-section" aria-labelledby="genre-tv-heading">
     <h2 class="section-heading" id="genre-tv-heading">{{ genre.name }} TV</h2>
-    {%- if genre_tv.size > 0 %}
     <ul class="card-grid">
       {%- for review in genre_tv %}
       <li>{% include review-card.html review=review %}</li>
       {%- endfor %}
     </ul>
-    {%- else %}
-    <p class="empty-state empty-state--quiet">TV reviews are on the way. We launched with movies, and {{ genre.name }} series reviews will join this page as the team writes them.</p>
-    {%- endif %}
   </section>
+  {%- endif %}
 
   <div class="wrap wrap--reading">
     {% include discussion.html question=genre.discussion_question links=genre.discussion_links %}

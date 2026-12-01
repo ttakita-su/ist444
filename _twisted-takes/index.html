@@ -74,7 +74,8 @@ body_class: home
 </section>
 {%- endfor %}
 
-{%- assign recent = site.posts | concat: site.watch_next | sort: "date" | reverse %}
+{%- comment -%} The featured story already leads the page, so Recent articles skips it. {%- endcomment -%}
+{%- assign recent = site.posts | concat: site.watch_next | sort: "date" | reverse | where_exp: "item", "item.url != featured.url" %}
 <section class="recent wrap" aria-labelledby="recent-heading">
   <div class="section-head">
     <h2 class="section-heading" id="recent-heading">Recent articles</h2>

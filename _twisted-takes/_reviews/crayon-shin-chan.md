@@ -33,7 +33,7 @@ related_reviews:
   - slug: "south-park-season-29"
     reason: "Another animated kid who says exactly what adults won't, though South Park aims its chaos at the news and Shin-chan aims his at his own family."
   - slug: "modern-family"
-    reason: "Another long-running family comedy you can start almost anywhere, about loving, worn-out households who yell more than they mean it, filmed as a live-action mockumentary."
+    reason: "Another long-running family comedy about loving, worn-out households who yell more than they mean it, this time a live-action mockumentary. Start with season 1: the kids grow up over its 11 seasons."
 sources:
   - label: "Shin-Ei Animation: Crayon Shin-chan (official studio page, Japanese)"
     url: "https://shin-ei-animation.jp/works/shinchan/"

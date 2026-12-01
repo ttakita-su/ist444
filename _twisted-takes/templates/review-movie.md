@@ -13,9 +13,9 @@ moods: ["thoughtful", "tense"]          # 2–3 of: thoughtful, mind-bending, te
 headline: "A Descriptive Headline, Not Just the Title"   # (required) no spoilers
 excerpt: "One spoiler-free sentence for cards, under 150 characters."   # (required)
 description: "Search and social description, 120–155 characters, spoiler-free."   # (required)
-image: "/assets/images/covers/movie-title.svg"   # (required) local cover path; save images here, never hotlink
+image: "/assets/images/covers/movie-title.jpg"   # (required) local cover path; save images here, never hotlink
 image_alt: "What the cover image shows, for people who cannot see it."   # (required)
-image_credit: "Original cover art by Twisted Takes. Not an official poster."   # (required) who made the image / license
+image_credit: "Official poster © STUDIO, from SOURCE. Used for review and identification."   # (required) or "Original cover art by Twisted Takes."
 social_image: null                      # optional 1200×630 PNG/JPG for link previews; null uses the site default
 director: "Director Name"               # verified only, else null
 runtime_minutes: 120                    # verified only, else null

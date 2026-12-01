@@ -35,9 +35,9 @@ social_posts:
     label: "Our YouTube Short: Hocus Pocus, timeless Halloween classic or just nostalgia?"
 related_reviews:
   - slug: "casper"
-    reason: "Another '90s PG family comedy set in a spooky New England town, with a friendly ghost and his three gross-out uncles instead of three witches. An easy Halloween double feature."
+    reason: "Another '90s PG family comedy in New England, with a friendly ghost and his three gross-out uncles in a spooky Maine mansion instead of three witches in Salem. An easy Halloween double feature."
   - slug: "last-christmas"
-    reason: "The Christmas stop in the holiday series Hocus Pocus kicked off on our YouTube channel: another seasonal comfort watch, this time a rom-com in London."
+    reason: "The Christmas stop in the holiday series Hocus Pocus kicked off on our YouTube channel: another seasonal comfort watch, this time a rom-com in London. Rated PG-13, with more swearing and innuendo."
 sources:
   - label: "MPA film rating (FilmRatings.com)"
     url: "https://www.filmratings.com/search-results/?search=hocus+pocus"

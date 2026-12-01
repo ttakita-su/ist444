@@ -4,7 +4,7 @@ kicker: "From the team"
 excerpt: "Who we are, why a group of students started a movie and TV review community, and how you can join the conversation."
 description: "Meet Twisted Takes, a student-run movie and TV review community: what we cover, how we handle spoilers, and how to join the conversation."
 image: "/assets/images/editorial/welcome.svg"
-image_alt: "Abstract artwork: a burgundy ribbon twisting through five colored bands, one for each launch genre."
+image_alt: "Abstract artwork: a burgundy ribbon twisting through five colored bands."
 image_credit: "Original artwork by Twisted Takes."
 social_image: "/assets/images/social/welcome-to-twisted-takes.png"
 editorial_status: "sample"
@@ -25,11 +25,11 @@ We share an interest in entertainment and, honestly, in the conversations it cre
 
 ## Why "Twisted"?
 
-Because a take gets more interesting when it bends a little. "Twisted" stands for different perspectives on the same title, and for recommendations you might not expect, like a horror pick for someone who swears they only watch rom-coms.
+Because a take gets more interesting when it bends a little. "Twisted" stands for different perspectives on the same title, and for recommendations you might not expect, like a whodunit for someone who swears they only watch rom-coms.
 
 ## What you'll find here
 
-- [Reviews]({{ '/reviews/' | relative_url }}) of movies and TV series, many of them first covered in our short videos
+- [Reviews]({{ '/reviews/' | relative_url }}) of movies and TV series, with a link to our short video whenever we made one
 - [Genre hubs]({{ '/genres/' | relative_url }}) for exploring one corner at a time
 - Discussion prompts at the end of reviews and posts
 

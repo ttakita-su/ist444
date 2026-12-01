@@ -19,9 +19,9 @@ moods: ["thoughtful", "tense"]
 headline: "A Descriptive Headline About the Season"
 excerpt: "One spoiler-free sentence for cards, under 150 characters."
 description: "Search and social description, 120–155 characters, spoiler-free."
-image: "/assets/images/covers/series-title-season-1.svg"
+image: "/assets/images/covers/series-title-season-1.jpg"
 image_alt: "What the cover image shows."
-image_credit: "Original cover art by Twisted Takes. Not official key art."
+image_credit: "Official key art © NETWORK OR STUDIO, from SOURCE. Used for review and identification."
 social_image: null
 content_rating: "TV-14"                 # US TV Parental Guidelines rating, verified only, else null
 content_rating_system: "TV"

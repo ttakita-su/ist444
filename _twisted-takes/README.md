@@ -37,7 +37,7 @@ There are two guides:
 | 2 | Publish with GitHub Pages (repository settings) | [Moving the site…](#moving-the-site-into-its-own-repository), [Publish with GitHub Pages](#publish-with-github-pages) |
 | 3 | Configure the base path and verify article URLs | [Base path and article URLs](#base-path-and-article-urls) |
 | 4 | Change colors, logo, homepage feature, tagline | [EDITOR_GUIDE: Brand](EDITOR_GUIDE.md#4-brand-colors-logo-featured-story-tagline) |
-| 5 | Edit one review or add a fifth movie to a genre | [EDITOR_GUIDE: Edit a review](EDITOR_GUIDE.md#5a-edit-an-existing-review), [Add a movie](EDITOR_GUIDE.md#5b-add-a-fifth-movie-to-a-genre) |
+| 5 | Edit one review or add a movie to a genre | [EDITOR_GUIDE: Edit a review](EDITOR_GUIDE.md#5a-edit-an-existing-review), [Add a movie](EDITOR_GUIDE.md#5b-add-a-movie-to-a-genre) |
 | 6 | Add a TV review | [EDITOR_GUIDE: TV review](EDITOR_GUIDE.md#6-add-a-tv-review) |
 | 7 | Add a blog post or recommendation collection | [EDITOR_GUIDE: Blog post](EDITOR_GUIDE.md#7a-add-a-blog-post), [Watch Next](EDITOR_GUIDE.md#7b-add-a-watch-next-recommendation-collection) |
 | 8 | Replace cover art and credit it | [EDITOR_GUIDE: Cover art](EDITOR_GUIDE.md#8-replace-cover-art-and-credit-it) |
@@ -67,7 +67,7 @@ twisted-takes/
 ├── robots.txt             Points crawlers to sitemap.xml
 ├── _reviews/              One Markdown file per review (movies and TV)
 ├── _posts/                Blog articles, named YYYY-MM-DD-short-title.md
-├── _watch_next/           Recommendation collections
+├── _watch_next/           Recommendation collections (created with the first one; none yet)
 ├── _data/                 genres.yml, navigation.yml, rating_scale.yml, team.yml, weekly_prompt.yml
 ├── _layouts/              Page templates: default, page, review, article, genre
 ├── _includes/             Shared pieces: header, footer, cards, SEO tags, analytics, share, sample notice …
@@ -225,7 +225,7 @@ Every link, image, script, canonical URL, feed entry and search request is built
 
 1. Open `https://ttakita-su.github.io/twisted-takes/`. The page should be styled (warm off-white background, burgundy links). An unstyled page means `baseurl` is wrong.
 2. Open a review directly by typing its address: `https://ttakita-su.github.io/twisted-takes/reviews/casper/`. Refresh. It should load again with styles and images.
-3. Click through the menu, a genre hub, a review card, the Reviews filters and a Watch Next collection.
+3. Click through the menu, a genre hub, a review card, the Reviews filters and a Watch Next collection (if any exist).
 4. Open a page that does not exist, such as `https://ttakita-su.github.io/twisted-takes/reviews/not-a-real-movie/`. You should see the styled "That page took an unexpected twist" 404 page.
 5. On a review, view the page source (**Ctrl+U**, or **Option+Command+U** in Chrome on a Mac) and find `<link rel="canonical" href="https://ttakita-su.github.io/twisted-takes/reviews/casper/">`. The `og:url` line should match.
 6. Open `https://ttakita-su.github.io/twisted-takes/sitemap.xml` and `…/feed.xml`; every address should include `/twisted-takes/`.
@@ -438,7 +438,7 @@ Both scripts read `url` and `baseurl` from `_config.yml` and check the built `_s
 | Social links do not appear | The value in `_config.yml` is empty or not inside quotes. |
 | GA4 shows nothing | The ID is empty, mistyped or not pushed; an ad blocker is on; or you are testing a local preview without `JEKYLL_ENV=production`. |
 | `bundle: command not found`, or Ruby 2.6 errors on a Mac | Homebrew Ruby is not on your PATH. Repeat [Step 1](#step-1-install-ruby-33-once) and open a new terminal. |
-| `browser-check.mjs` fails after you add content | Expected; see the note under [Verification tools](#verification-tools). |
+| `browser-check.mjs` fails after you rename or remove a review | It opens a few reviews by name; update its page list (see the note under [Verification tools](#verification-tools)). |
 
 ## Official references
 
