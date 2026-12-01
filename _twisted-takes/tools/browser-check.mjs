@@ -158,8 +158,7 @@ await check('Review page loads directly (refresh-safe) with labels, facts, relat
   assert(response.status() === 200, `status ${response.status()}`);
   assert(await page.locator('h1').count() === 1, 'expected one h1');
   assert(await page.locator('.site-nav [aria-current]').textContent() === 'Reviews', 'Reviews not marked current');
-  const sample = page.locator('.sample-notice');
-  if (await sample.count()) assert((await sample.innerText()).includes('Sample review'), 'sample notice text');
+  assert(await page.locator('.sample-notice').count() === 0, 'draft notice should not appear');
   assert(await page.locator('.spoiler-flag').count() === 1, 'spoiler label missing');
   assert(await page.locator('.facts').innerText().then((t) => /Our rating/i.test(t)), 'rating row missing');
   assert(await page.locator('.related .card').count() === 2, 'expected 2 related reviews');

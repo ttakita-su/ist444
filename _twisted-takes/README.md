@@ -13,7 +13,7 @@ Twisted Takes is a student team's movie and TV review community website. It is a
 There are two guides:
 
 - **README.md (this file):** preview, publishing, the site address, configuration, analytics and campaign measurement, checks and troubleshooting.
-- **[EDITOR_GUIDE.md](EDITOR_GUIDE.md):** writing and editing content: reviews, TV reviews, articles, Watch Next collections, cover art, social links, the community form, brand changes and approving sample content.
+- **[EDITOR_GUIDE.md](EDITOR_GUIDE.md):** writing and editing content: reviews, TV reviews, articles, Watch Next collections, cover art, social links, the community form, brand changes and approving content.
 
 ## Contents
 
@@ -44,7 +44,7 @@ There are two guides:
 | 9 | Add the real social profile URLs | [EDITOR_GUIDE: Social URLs](EDITOR_GUIDE.md#9-add-the-social-profile-urls) |
 | 10 | Enable GA4 and verify collection | [Analytics and campaign measurement](#analytics-and-campaign-measurement) |
 | 11 | Connect an optional external form | [EDITOR_GUIDE: Community form](EDITOR_GUIDE.md#11-connect-an-external-community-form) |
-| 12 | Review and approve sample content | [EDITOR_GUIDE: Approval](EDITOR_GUIDE.md#12-review-and-approve-sample-content) |
+| 12 | Review and approve content | [EDITOR_GUIDE: Approval](EDITOR_GUIDE.md#12-review-and-approve-content) |
 
 ## What's in the box
 
@@ -70,7 +70,7 @@ twisted-takes/
 ├── _watch_next/           Recommendation collections (created with the first one; none yet)
 ├── _data/                 genres.yml, navigation.yml, rating_scale.yml, team.yml, weekly_prompt.yml
 ├── _layouts/              Page templates: default, page, review, article, genre
-├── _includes/             Shared pieces: header, footer, cards, SEO tags, analytics, share, sample notice …
+├── _includes/             Shared pieces: header, footer, cards, SEO tags, analytics, share …
 ├── assets/css/main.css    The only stylesheet; brand colors and fonts are at the top in :root
 ├── assets/js/site.js      Mobile menu, share buttons, TT.track() analytics helper
 ├── assets/js/catalog.js   Reviews page search/filter/sort and its analytics events

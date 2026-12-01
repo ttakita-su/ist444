@@ -16,9 +16,6 @@
   --color-rule: #DEDBD4;        /* soft gray rules and borders */
   --color-rule-strong: #BDB8AE;
   --color-footer: #F2EFE9;
-  --color-note-bg: #FBF5E4;     /* sample-content notice */
-  --color-note-border: #E6D5A3;
-  --color-note-text: #4D3B06;
   --color-focus: #7A2944;
 
   /* Type */
@@ -463,13 +460,6 @@ main:focus { outline: none; }
   font-size: 0.9375rem;
   line-height: 1.45;
 }
-.card__status {
-  margin: auto 0 0;
-  padding-top: 0.5rem;
-  font-size: 0.75rem;
-  font-style: italic;
-  color: var(--color-muted);
-}
 
 /* Compact, horizontal cards inside reading columns and on phones */
 .card-grid--two,
@@ -525,7 +515,6 @@ main:focus { outline: none; }
 .article-card:hover .card__link { text-decoration: underline; text-decoration-thickness: 1px; }
 .article-card__excerpt { margin: 0.5rem 0 0; font-size: 0.9375rem; color: var(--color-text); }
 .article-card__meta { margin: 0.6rem 0 0; font-size: 0.8125rem; color: var(--color-muted); }
-.article-card__status { font-style: italic; }
 
 @media (max-width: 1000px) { .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px)  { .article-grid { grid-template-columns: 1fr; } }
@@ -670,20 +659,6 @@ details.spoiler > summary::marker { color: var(--color-accent); }
 details.spoiler[open] > summary { border-bottom: 1px solid var(--color-rule); }
 details.spoiler > :not(summary) { margin-inline: 1rem; }
 details.spoiler > :last-child { margin-bottom: 1rem; }
-
-/* ---------- Sample-content notice ----------------------------------------- */
-
-.sample-notice {
-  margin: 1.25rem 0 1.75rem;
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--color-note-border);
-  border-left-width: 4px;
-  background: var(--color-note-bg);
-  color: var(--color-note-text);
-  font-size: 0.9375rem;
-}
-.sample-notice p { margin: 0; }
-.sample-notice__label { text-transform: none; }
 
 /* ---------- Review page ---------------------------------------------------- */
 

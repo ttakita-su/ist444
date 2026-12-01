@@ -28,7 +28,6 @@ body_class: watch-next
           {%- if item.picks %}
           <p class="collection-card__picks"><span class="visually-hidden">Includes: </span>{% for pick in item.picks %}{% assign pick_doc = site.reviews | where: "slug", pick.slug | first %}{% if pick_doc %}{{ pick_doc.title }}{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}{% endif %}{% endfor %}</p>
           {%- endif %}
-          {%- unless item.editorial_status == "approved" %}<p class="card__status">Sample article</p>{% endunless %}
         </div>
       </article>
     </li>

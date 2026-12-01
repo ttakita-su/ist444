@@ -17,7 +17,7 @@ How to write, edit, approve and publish content on Twisted Takes. Setup, local p
 | 9 | Add our real Instagram, TikTok and YouTube URLs | [9. Social profile URLs](#9-add-the-social-profile-urls) |
 | 10 | Turn on GA4 and check it works | [README: Analytics](README.md#analytics-and-campaign-measurement) |
 | 11 | Connect a poll or suggestion form | [11. Community form](#11-connect-an-external-community-form) |
-| 12 | Review and approve sample content | [12. Approve sample content](#12-review-and-approve-sample-content) |
+| 12 | Review and approve content | [12. Approve content](#12-review-and-approve-content) |
 
 Also: [How editing works](#how-editing-works) · [Where content lives](#where-content-lives) · [Front matter basics](#front-matter-basics) · [Writing guidelines](#writing-guidelines) · [Review field reference](#review-front-matter-reference) · [Spoiler sections](#spoiler-sections) · [Social preview images](#social-preview-images) · [Weekly prompt](#weekly-prompt) · [About page: team and ratings](#about-page-team-list-and-rating-scale) · [Pre-publish checklist](#pre-publish-checklist)
 
@@ -124,7 +124,7 @@ Front matter is the block between the two `---` lines at the very top of a conte
 | `advisory` | No | Short advisory in your own words | "Content advisory:" line under the facts | Hidden |
 | `score` | Yes | Whole number `1`–`5`, or `null` | Our rating: stars and "4 out of 5" | "Not yet rated" (also for out-of-range values) |
 | `spoiler_status` | Yes | `"spoiler-free"` or `"contains-spoilers"` | Byline label: "Spoiler-free" or "Spoilers are hidden below and labeled" | Shows "Spoiler-free" |
-| `editorial_status` | Yes | `"sample"` or `"approved"` | Anything but `"approved"` shows the Sample notice and card label | Sample notice shown |
+| `editorial_status` | Yes | `"sample"` or `"approved"` | Nothing; internal tracking of whether the team has approved the text | Nothing |
 | `author` | Yes | Byline name | "By …" line | "Twisted Takes" |
 | `date` | Yes | `YYYY-MM-DD` | Byline date and publish date; future dates are hidden until a build on or after that date | The build time, which changes on every build; always set it |
 | `discussion_question` | No | One specific question | "Your take" box at the end | Box hidden |
@@ -153,7 +153,6 @@ All site colors are CSS custom properties at the top of `assets/css/main.css`, i
 | `--color-accent-tint` | `#F6EDF0` | Light accent backgrounds |
 | `--color-rule` / `--color-rule-strong` | `#DEDBD4` / `#BDB8AE` | Borders and dividers |
 | `--color-footer` | `#F2EFE9` | Footer background |
-| `--color-note-bg` / `-border` / `-text` | `#FBF5E4` / `#E6D5A3` / `#4D3B06` | Sample notice |
 | `--color-focus` | `#7A2944` | Keyboard focus outline |
 | `--font-serif` / `--font-sans` | Georgia… / system-ui… | Headings and wordmark / interface text |
 
@@ -382,14 +381,9 @@ Other services (Microsoft Forms, Tally, …): put the public link in `url` and t
 
 **Counting responses.** Read real totals in the form service (Google Forms: **Responses** tab) and comment counts in each platform's own analytics. Report them in the [weekly tracking sheet](README.md#weekly-tracking-sheet-copy-into-a-shared-doc), never on the site.
 
-## 12. Review and approve sample content
+## 12. Review and approve content
 
-New reviews, posts and Watch Next collections start as draft text and carry `editorial_status: "sample"`. While a file says anything other than `"approved"` (exact spelling, lowercase):
-
-- the page shows a yellow notice: "**Sample review.**" (reviews) or "**Sample article.**" (posts and collections) "This is draft text. The team has not yet reviewed it or approved it as its own opinion.";
-- review cards show a "Sample review" line; article and collection cards and the home page feature show "Sample article".
-
-Setting `editorial_status: "approved"` removes all of them. Nothing else changes.
+New reviews, posts and Watch Next collections start as draft text and carry `editorial_status: "sample"`. The site shows no label or notice for it: the field only records, for the team, which pieces still need the checklist below. To keep a piece off the site entirely until it is ready, add `published: false`.
 
 **Approval checklist** (ideally done by a teammate other than the writer):
 
@@ -401,9 +395,9 @@ Setting `editorial_status: "approved"` removes all of them. Nothing else changes
 6. Set `score` only if the team agreed on a rating; otherwise leave `score: null`.
 7. Change `author` if a named writer should be credited (e.g. `author: "Jaylene"`).
 8. Check `image_credit` is accurate and the cover is original or permitted.
-9. Set `editorial_status: "approved"`, commit, and check the live page: the notice and card labels are gone.
+9. Set `editorial_status: "approved"` and commit.
 
-When the first ratings go live, update the About page sentence "Our reviews have not been rated yet…" in `about/index.md`. When nothing is marked Sample any more, you can delete the "About 'Sample' labels" section there too.
+When the first ratings go live, update the About page sentence "Our reviews have not been rated yet…" in `about/index.md`.
 
 ## Weekly prompt
 
@@ -444,6 +438,6 @@ Adding another genre (optional; Drama, Comedy and Mystery & Thriller were added 
 - [ ] `related_reviews` / `picks` slugs exist.
 - [ ] Internal links use `relative_url`.
 - [ ] `date` is right (future dates stay hidden until a build on or after that date).
-- [ ] `editorial_status` is `"approved"` only after the [approval checklist](#12-review-and-approve-sample-content).
+- [ ] `editorial_status` is `"approved"` only after the [approval checklist](#12-review-and-approve-content).
 - [ ] Social card regenerated, or `social_image: null`.
 - [ ] Previewed locally or checked on the live site after the **Actions** run finished; page refreshed and links clicked.

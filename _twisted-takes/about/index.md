@@ -51,7 +51,3 @@ Reviews can carry an optional editorial rating from one to five stars. It reflec
 </dl>
 
 Our reviews have not been rated yet, so they show “Not yet rated.” A rating appears only once the team has agreed on one.
-
-## About “Sample” labels
-
-Reviews and articles marked **Sample** are drafts the team is still reviewing. When a piece has been edited and approved as the team’s own opinion, the label comes off.

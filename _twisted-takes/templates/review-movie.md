@@ -24,7 +24,7 @@ content_rating_system: "MPA"            # "MPA" (films) | "TV" (US TV rating suc
 advisory: "Short content advisory in your own words, or null."
 score: null                             # editorial rating 1–5 (whole number) once the team agrees; null = "Not yet rated"
 spoiler_status: "spoiler-free"          # spoiler-free | contains-spoilers (only if the body has a spoiler section)
-editorial_status: "sample"              # sample | approved — "approved" removes the Sample label
+editorial_status: "sample"              # sample | approved (internal only; not shown on the site)
 author: "Twisted Takes"                 # byline
 date: 2026-10-18                        # publish date; future dates are hidden until that day
 discussion_question: "A specific question about this movie that invites friendly disagreement."
