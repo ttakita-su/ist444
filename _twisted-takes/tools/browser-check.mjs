@@ -128,8 +128,8 @@ await check(`Home: ${GENRES.length} genre sections with every review, featured l
     assert(n >= 1 && n === reviewsIn(key), `${key}: expected ${reviewsIn(key)} cards, found ${n}`);
   }
   assert(await page.locator('.site-nav [aria-current="page"]').textContent() === 'Home', 'Home not marked current');
-  const featured = page.locator('.featured__title a');
-  assert(await featured.count() === 1, 'no featured article link');
+  const featured = page.locator('[data-carousel-slide]:not([hidden]) .carousel__title a');
+  assert(await featured.count() === 1, 'no featured article link in the carousel');
   const href = await featured.getAttribute('href');
   assert(href.startsWith(base + '/'), `featured link misses base path: ${href}`);
   const r = await page.request.get(origin + href);
@@ -359,13 +359,61 @@ await check('Desktop (1280px): four cards per row', async () => {
   await page.close();
 });
 
+await check('Home carousel: next, previous and picker change the slide; Up next follows; Pause stops rotation', async () => {
+  const { page } = await open(desktop, '/');
+  const visible = page.locator('[data-carousel-slide]:not([hidden])');
+  const total = await page.locator('[data-carousel-slide]').count();
+  assert(total >= 2, `expected at least 2 slides, found ${total}`);
+  assert(await visible.count() === 1, 'expected exactly one visible slide');
+  const label = () => visible.getAttribute('aria-label');
+  assert(await label() === `1 of ${total}`, `first slide label is ${await label()}`);
+  const upNext = async () => page.locator('[data-carousel-next-item]:not([hidden]) .carousel__next-title').allInnerTexts();
+  const nextTitle = (await upNext())[0];
+  await page.click('[data-carousel-next]');
+  assert(await label() === `2 of ${total}`, 'Next did not advance');
+  assert((await visible.locator('.carousel__title').innerText()).length > 0, 'slide 2 has no title');
+  assert((await visible.innerText()).includes(nextTitle), `Up next said "${nextTitle}" but slide 2 is different`);
+  assert((await upNext())[0] !== nextTitle, 'Up next did not move on');
+  await page.click('[data-carousel-prev]');
+  assert(await label() === `1 of ${total}`, 'Previous did not go back');
+  await page.click('[data-carousel-prev]');
+  assert(await label() === `${total} of ${total}`, 'Previous did not wrap to the last slide');
+  await page.click('[data-carousel-dot="2"]');
+  assert(await label() === `3 of ${total}`, 'picker did not jump to slide 3');
+  assert(await page.locator('[data-carousel-dot="2"]').getAttribute('aria-current') === 'true', 'picker not marked current');
+  const pause = page.locator('[data-carousel-pause]');
+  assert(await pause.innerText() === 'Pause', 'carousel should start playing');
+  await pause.click();
+  assert(await pause.innerText() === 'Play', 'Pause did not stop rotation');
+  assert(await page.locator('[data-carousel-slides]').getAttribute('aria-live') === 'polite', 'paused carousel should announce slides');
+  await page.close();
+  const phone = await newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
+  const { page: p2 } = await open(phone, '/');
+  await noOverflow(p2, 'home carousel (phone)');
+  await p2.close();
+  await phone.close();
+});
+
+const reduced = await newContext({ reducedMotion: 'reduce' });
+await check('Home carousel does not rotate for reduced-motion readers', async () => {
+  const { page } = await open(reduced, '/');
+  assert(await page.locator('[data-carousel-pause]').innerText() === 'Play', 'carousel should start paused');
+  await page.close();
+});
+await reduced.close();
+
 const noJs = await newContext({ javaScriptEnabled: false });
-await check('Without JavaScript: reviews listed, navigation visible, share link shown', async () => {
+await check('Without JavaScript: reviews listed, navigation visible, share link shown, carousel readable', async () => {
   const { page } = await open(noJs, '/reviews/');
   assert(await page.locator('[data-catalog-item]').count() === reviewsIn(), 'reviews not listed');
   assert(!(await page.locator('[data-catalog-controls]').isVisible()), 'non-working controls visible without JS');
   assert(await page.locator('#site-nav').isVisible(), 'nav hidden without JS');
   await page.close();
+  const { page: home } = await open(noJs, '/');
+  assert(await home.locator('[data-carousel-slide]:visible').count() === 1, 'carousel should show one slide without JS');
+  assert(!(await home.locator('[data-carousel-arrows]').isVisible()), 'carousel arrows visible without JS');
+  assert(await home.locator('[data-carousel-next-item]:visible').count() === 3, 'Up next should list 3 links without JS');
+  await home.close();
   const { page: review } = await open(noJs, '/reviews/hocus-pocus/');
   assert(await review.locator('.share__input').isVisible(), 'share fallback field not visible without JS');
   assert(!(await review.locator('[data-share-copy]').isVisible()), 'copy button visible without JS');

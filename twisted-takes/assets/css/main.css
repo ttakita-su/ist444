@@ -531,31 +531,327 @@ main:focus { outline: none; }
 .intro__tagline em { color: var(--color-accent); }
 .intro__text { margin: 0.9rem 0 0; max-width: 46rem; font-size: 1.125rem; color: var(--color-muted); }
 
-.featured { margin-bottom: 3.5rem; }
-.featured__story {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 2rem;
-  align-items: center;
-  padding-block: 1.75rem;
-  border-top: 2px solid var(--color-text);
-  border-bottom: 1px solid var(--color-rule);
+/* Home "Follow us" band: one card per social platform */
+.spotlight { margin-bottom: 3rem; }
+.spotlight__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-bottom: 1rem;
 }
-.featured__media img {
-  display: block;
-  width: 100%;
+.spotlight__heading { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); }
+.spotlight__intro { margin: 0; max-width: 34rem; color: var(--color-muted); }
+.spotlight__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spotlight__card {
+  --platform: var(--color-accent);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1.5rem;
+  border: 1px solid var(--color-rule);
+  border-top: 5px solid var(--platform);
+  background: var(--color-surface);
+}
+.spotlight__card--tiktok { --platform: #111111; }
+.spotlight__card--youtube { --platform: #C4000F; }
+.spotlight__card--instagram { --platform: #B0306A; }
+.spotlight__platform {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--platform);
+}
+.spotlight__handle { margin: 0.25rem 0 0.5rem; font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.2; }
+.spotlight__blurb { margin: 0 0 1.25rem; color: var(--color-muted); font-size: 0.9375rem; }
+.spotlight__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--platform);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.spotlight__button::after { content: " ↗"; font-size: 0.85em; margin-left: 0.2em; }
+.spotlight__button:hover { color: #fff; filter: brightness(1.25); text-decoration: underline; }
+@media (max-width: 600px) {
+  .spotlight__button { align-self: stretch; }
+}
+
+/* Home "Suggested reads" carousel: a dark screening-room band under the intro.
+   Reviews show their poster on a blurred copy of itself; articles fill the frame. */
+.carousel {
+  --stage-bg: #1D1117;
+  --stage-text: #F5EEF1;
+  --stage-muted: #CDBCC4;
+  --stage-rule: #4A3440;
+  margin-bottom: 3rem;
+  padding-block: 1.75rem 2rem;
+  background: var(--stage-bg);
+  color: var(--stage-text);
+}
+.carousel :focus-visible { outline-color: #FFFFFF; }
+.carousel__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+  gap: 1.5rem 2rem;
+}
+.carousel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+.carousel__heading { margin: 0; color: var(--stage-text); font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem); }
+.carousel__pause {
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--stage-rule);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--stage-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.carousel__pause:hover { border-color: var(--stage-muted); }
+
+.carousel__stage { position: relative; }
+.carousel__slides { margin: 0; padding: 0; list-style: none; }
+.carousel__slide { position: relative; }
+.carousel__slide.is-entering { animation: carousel-in 0.45s ease-out; }
+@keyframes carousel-in { from { opacity: 0; } to { opacity: 1; } }
+
+.carousel__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.carousel__backdrop {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  max-width: none;
+  height: 116%;
+  object-fit: cover;
+  filter: blur(26px) brightness(0.45) saturate(1.2);
+}
+.carousel__art { position: absolute; display: block; }
+/* Darkens the side the caption sits on, so text stays readable over any backdrop. */
+.carousel__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(29, 17, 23, 0) 35%, rgba(29, 17, 23, 0.78) 58%, rgba(29, 17, 23, 0.85) 100%);
+}
+.carousel__art { z-index: 1; }
+.carousel__slide--poster .carousel__art {
+  top: 7%;
+  left: 5%;
+  width: auto;
+  height: 86%;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+.carousel__slide--wide .carousel__art {
+  top: 50%;
+  left: 5%;
+  width: 46%;
   height: auto;
   aspect-ratio: 8 / 5;
   object-fit: cover;
-  border: 1px solid var(--color-rule);
+  transform: translateY(-50%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
-.featured__title { margin: 0; font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem); line-height: 1.12; }
-.featured__title a { color: var(--color-text); text-decoration: none; }
-.featured__title a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.featured__excerpt { margin: 0.9rem 0 0; font-size: 1.125rem; }
 
-@media (max-width: 800px) {
-  .featured__story { grid-template-columns: 1fr; gap: 1.25rem; }
+.carousel__caption {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.carousel__caption { top: 0; bottom: 0; right: 8%; }
+.carousel__slide--poster .carousel__caption { left: 48%; }
+.carousel__slide--wide .carousel__caption { left: 55%; }
+.carousel__kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  color: var(--stage-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.carousel__genre {
+  padding: 0.1rem 0.55rem;
+  border-left: 4px solid var(--genre-accent);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--stage-text);
+  font-weight: 500;
+}
+.carousel__title { margin: 0; font-size: clamp(1.375rem, 0.85rem + 1.2vw, 1.875rem); line-height: 1.15; }
+.carousel__title a { color: var(--stage-text); text-decoration: none; }
+.carousel__title a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.carousel__film { margin: 0.35rem 0 0; font-family: var(--font-serif); font-style: italic; color: var(--stage-muted); }
+.carousel__excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0.75rem 0 1.1rem;
+  max-width: 34rem;
+  color: var(--stage-muted);
+  font-size: 1rem;
+}
+.carousel__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--stage-text);
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.carousel__cta:hover { background: #FFFFFF; color: var(--color-accent-dark); text-decoration: underline; }
+
+/* Arrows sit over the frame only (the overlay keeps the frame's 16:9 shape). */
+.carousel__arrows {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  aspect-ratio: 16 / 9;
+  z-index: 3;
+  pointer-events: none;
+}
+.carousel__arrow {
+  width: 44px;
+  height: 64px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(10, 5, 8, 0.6);
+  color: #FFFFFF;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.carousel__arrow--prev { border-left: 0; border-radius: 0 var(--radius) var(--radius) 0; }
+.carousel__arrow--next { border-right: 0; border-radius: var(--radius) 0 0 var(--radius); }
+.carousel__arrow:hover { background: rgba(10, 5, 8, 0.85); }
+
+/* Picker: one bar per slide; the current bar fills while the carousel plays. */
+.carousel__dots { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.carousel__dot {
+  display: flex;
+  align-items: center;
+  width: 44px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.carousel__dot::before { content: none; }
+.carousel__dot-fill {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--stage-rule);
+}
+.carousel__dot-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: var(--stage-text);
+}
+.carousel__dot:hover .carousel__dot-fill { background: var(--stage-muted); }
+.carousel__dot[aria-current="true"] .carousel__dot-fill::after { width: 100%; }
+.carousel.is-playing .carousel__dot[aria-current="true"] .carousel__dot-fill::after {
+  animation: carousel-fill var(--carousel-interval, 7s) linear forwards;
+}
+.carousel.is-playing.is-held .carousel__dot[aria-current="true"] .carousel__dot-fill::after { animation-play-state: paused; }
+@keyframes carousel-fill { from { width: 0; } to { width: 100%; } }
+
+/* Up next rail */
+.carousel__next { padding-top: 0.25rem; }
+.carousel__next-heading { margin: 0 0 0.9rem; color: var(--stage-text); font-size: 1.25rem; line-height: 44px; }
+.carousel__next-list { margin: 0; padding: 0; list-style: none; }
+.carousel__next-item { border-top: 1px solid var(--stage-rule); }
+.carousel__next-item:last-child { border-bottom: 1px solid var(--stage-rule); }
+.carousel__next-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 0;
+  color: var(--stage-text);
+  text-decoration: none;
+}
+.carousel__next-thumb {
+  flex: none;
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  object-position: top;
+  background: #000;
+}
+.carousel__next-item--wide .carousel__next-thumb { object-position: center; }
+.carousel__next-text { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.carousel__next-title { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.25; }
+.carousel__next-link:hover .carousel__next-title { text-decoration: underline; }
+.carousel__next-meta { color: var(--stage-muted); font-size: 0.8125rem; }
+.carousel__browse { margin: 1rem 0 0; }
+.carousel__browse a { color: var(--stage-text); font-weight: 600; }
+
+@media (max-width: 960px) {
+  .carousel__inner { grid-template-columns: 1fr; }
+  .carousel__next-heading { line-height: 1.2; }
+  .carousel__next-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem; }
+  .carousel__next-item:last-child { border-bottom: 0; }
+}
+@media (max-width: 700px) {
+  .carousel { padding-block: 1.25rem 1.5rem; }
+  .carousel__slide--poster .carousel__art { left: 50%; transform: translateX(-50%); }
+  .carousel__frame::after { content: none; }
+  .carousel__slide--wide .carousel__art { inset: 0; width: 100%; height: 100%; transform: none; box-shadow: none; }
+  .carousel__slide--poster .carousel__caption,
+  .carousel__slide--wide .carousel__caption { position: static; padding: 1rem 0 0; }
+  .carousel__next-list { display: block; }
+  .carousel__next-item:last-child { border-bottom: 1px solid var(--stage-rule); }
+  .carousel__next-thumb { width: 48px; height: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel__slide.is-entering { animation: none; }
 }
 
 .genre-strip { margin-bottom: 3.5rem; }

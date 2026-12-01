@@ -20,24 +20,10 @@ body_class: home
   <p class="intro__text">Twisted Takes is a student-run movie and TV review community. The short takes live on Instagram, TikTok and YouTube; this is where we slow down for the full review, the genre guide and the answer to “what should I watch next?”{% if welcome %} <a href="{{ welcome.url | relative_url }}">Read our mission</a>.{% endif %}</p>
 </section>
 
-{%- if featured %}
-<section class="featured wrap" aria-label="Featured article">
-  <article class="featured__story">
-    {%- if featured.image %}
-    <div class="featured__media">
-      <img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt | default: '' | escape }}" width="1200" height="750" fetchpriority="high" decoding="async">
-    </div>
-    {%- endif %}
-    <div class="featured__body">
-      <p class="kicker">Featured{% if featured.kicker %} · {{ featured.kicker }}{% endif %}</p>
-      <h2 class="featured__title"><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h2>
-      <p class="featured__excerpt">{{ featured.excerpt | strip_html | normalize_whitespace }}</p>
-      <p class="byline">By {{ featured.author | default: site.author }} · <time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%B %-d, %Y" }}</time></p>
-      <p><a class="text-link" href="{{ featured.url | relative_url }}">Read the article<span class="visually-hidden">: {{ featured.title }}</span></a></p>
-    </div>
-  </article>
-</section>
-{%- endif %}
+{% include home-carousel.html featured=featured %}
+
+{% include social-spotlight.html %}
+
 
 <section class="genre-strip wrap" aria-labelledby="genre-strip-heading">
   <h2 class="section-heading" id="genre-strip-heading">Pick a genre</h2>

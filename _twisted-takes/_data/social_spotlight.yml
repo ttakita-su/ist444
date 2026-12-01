@@ -1,0 +1,16 @@
+# Home page "Follow us" band, shown under the intro. One card per platform, in
+# this order. The link comes from `social:` in _config.yml; a platform with no
+# URL there is skipped. Keep each blurb to one short, accurate sentence about
+# what is actually posted on that account.
+- key: "tiktok"
+  name: "TikTok"
+  handle: "@twistedtakess_"
+  blurb: "Quick takes on Hocus Pocus, Casper, White Chicks, Uptown Girls, Prisoners, Modern Family and more."
+- key: "youtube"
+  name: "YouTube"
+  handle: "@twistedtakes486"
+  blurb: "Shorts from our holiday movie series: Hocus Pocus, Knives Out and Last Christmas."
+- key: "instagram"
+  name: "Instagram"
+  handle: "@twistedtakess_"
+  blurb: "Visual takes from the team. Drop your own opinion in the comments."

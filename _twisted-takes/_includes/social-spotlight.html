@@ -1,0 +1,28 @@
+{%- comment -%}
+  Home page band that points readers to the team's social accounts.
+  Cards and their text come from _data/social_spotlight.yml; links from
+  site.social in _config.yml. Outputs nothing if no platform has a URL.
+{%- endcomment -%}
+{%- capture ss_cards -%}
+  {%- for ss in site.data.social_spotlight -%}
+    {%- assign ss_url = site.social[ss.key] | default: "" | strip -%}
+    {%- if ss_url != "" %}
+    <li class="spotlight__card spotlight__card--{{ ss.key }}">
+      <p class="spotlight__platform">{{ ss.name }}</p>
+      <p class="spotlight__handle">{{ ss.handle }}</p>
+      <p class="spotlight__blurb">{{ ss.blurb }}</p>
+      <a class="spotlight__button" href="{{ ss_url | escape }}" rel="noopener" data-social="{{ ss.key }}">Follow on {{ ss.name }}<span class="visually-hidden"> (opens an external site)</span></a>
+    </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if ss_cards contains "<a" %}
+<section class="spotlight wrap" aria-labelledby="spotlight-heading">
+  <div class="spotlight__head">
+    <h2 class="spotlight__heading" id="spotlight-heading">Catch the short takes first</h2>
+    <p class="spotlight__intro">Every review starts as a quick video or post. Follow us to see new takes before they land here, and to tell us we're wrong.</p>
+  </div>
+  <ul class="spotlight__list">{{ ss_cards }}
+  </ul>
+</section>
+{%- endif -%}

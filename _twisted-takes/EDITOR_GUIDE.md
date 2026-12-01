@@ -169,17 +169,20 @@ The site uses the team logo. The master file is `brand/twisted-takes-logo-origin
 
 To update the logo, export new PNGs with the same names and proportions (transparent background for the header and footer versions) and replace the files. If the proportions change, update the `width`/`height` attributes in the header and footer includes.
 
-### Featured story
+### Featured story and the Suggested reads carousel
 
-In `_config.yml`:
+The dark "Suggested reads" band under the home page intro rotates through up to seven slides, with an "Up next" list beside it. Slide 1 is the featured story; then come the other articles (newest first), then the newest reviews. In `_config.yml`:
 
 ```yaml
 featured:
   collection: "posts"          # posts or watch_next
   slug: "our-holiday-movie-series"
+
+home_carousel:
+  limit: 7                     # how many slides
 ```
 
-For a post, the slug is the file name without the date and `.md` (`2026-11-30-our-holiday-movie-series.md` → `our-holiday-movie-series`). For a Watch Next collection, use `collection: "watch_next"` and its `slug:` (e.g. `holiday-movie-picks`). If the slug is not found, the newest post is featured. The feature uses the item's `image`, `kicker`, `title`, `excerpt` and byline.
+For a post, the slug is the file name without the date and `.md` (`2026-11-30-our-holiday-movie-series.md` → `our-holiday-movie-series`). For a Watch Next collection, use `collection: "watch_next"` and its `slug:` (e.g. `holiday-movie-picks`). If the slug is not found, the newest post is featured. Article slides use the item's `image` (8:5), `kicker`, `title` and `excerpt`; review slides use the cover, `headline`, `title`, `year`, genre and `excerpt`. The carousel moves every 7 seconds, pauses while a reader hovers over it or tabs into it, has a Pause button, and stays still for readers who turn on reduced motion. Without JavaScript it shows slide 1 and the Up next links.
 
 ### Tagline
 

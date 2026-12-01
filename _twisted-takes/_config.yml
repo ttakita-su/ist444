@@ -38,7 +38,7 @@ url: "https://ttakita-su.github.io"
 baseurl: "/ist444/twisted-takes"
 
 # --- Home page -----------------------------------------------------------------
-# The featured story at the top of the home page, chosen by hand.
+# The featured story: the first slide of the home page carousel, chosen by hand.
 #   collection: posts | watch_next
 #   slug:       the post's file name without the date and .md
 #               (2026-11-30-our-holiday-movie-series.md ->
@@ -47,6 +47,11 @@ baseurl: "/ist444/twisted-takes"
 featured:
   collection: "posts"
   slug: "our-holiday-movie-series"
+
+# Home page "Suggested reads" carousel. Slide 1 is the featured story above,
+# then the other articles (newest first), then the newest reviews, up to `limit`.
+home_carousel:
+  limit: 7
 
 # --- Social channels -------------------------------------------------------------
 # Full profile URLs, e.g. "https://www.instagram.com/yourhandle/",

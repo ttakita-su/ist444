@@ -133,9 +133,96 @@
     });
   }
 
+  /* ---------- Home "Suggested reads" carousel ----------
+     Rotation is driven by the current picker bar's fill animation: when it
+     ends, the next slide shows. Hovering or focusing the carousel pauses that
+     animation, and so the rotation. Reduced-motion users start paused. */
+  function initCarousel() {
+    var root = document.querySelector('[data-carousel]');
+    if (!root) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll('[data-carousel-slide]'));
+    var n = slides.length;
+    if (n < 2) return;
+    var slideList = root.querySelector('[data-carousel-slides]');
+    var dotList = root.querySelector('[data-carousel-dots]');
+    var dots = Array.prototype.slice.call(root.querySelectorAll('[data-carousel-dot]'));
+    var nextList = root.querySelector('[data-carousel-next-list]');
+    var nextItems = Array.prototype.slice.call(root.querySelectorAll('[data-carousel-next-item]'));
+    var pause = root.querySelector('[data-carousel-pause]');
+    var current = 0;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var playing = !reduce;
+
+    ['[data-carousel-controls]', '[data-carousel-arrows]', '[data-carousel-dots]'].forEach(function (sel) {
+      var el = root.querySelector(sel);
+      if (el) el.hidden = false;
+    });
+
+    function setPlaying(on) {
+      playing = on;
+      root.classList.toggle('is-playing', on);
+      pause.textContent = on ? 'Pause' : 'Play';
+      pause.setAttribute('aria-label', on ? 'Pause the rotation' : 'Play the rotation');
+      slideList.setAttribute('aria-live', on ? 'off' : 'polite');
+    }
+
+    function show(index) {
+      index = (index + n) % n;
+      if (index === current) return;
+      slides[current].hidden = true;
+      slides[current].classList.remove('is-entering');
+      current = index;
+      var slide = slides[current];
+      slide.hidden = false;
+      slide.classList.add('is-entering');
+      dots.forEach(function (dot, i) {
+        if (i === current) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      /* Up next: the three slides after this one, in order. */
+      nextItems[current].hidden = true;
+      for (var step = 1; step < n; step++) {
+        var item = nextItems[(current + step) % n];
+        item.hidden = step > 3;
+        nextList.appendChild(item);
+      }
+    }
+
+    slides.forEach(function (slide) {
+      slide.addEventListener('animationend', function () { slide.classList.remove('is-entering'); });
+    });
+    dotList.addEventListener('animationend', function (event) {
+      if (event.animationName === 'carousel-fill' && playing) show(current + 1);
+    });
+    root.querySelector('[data-carousel-prev]').addEventListener('click', function () { show(current - 1); });
+    root.querySelector('[data-carousel-next]').addEventListener('click', function () { show(current + 1); });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { show(i); });
+    });
+    pause.addEventListener('click', function () { setPlaying(!playing); });
+
+    function hold(on) { root.classList.toggle('is-held', on); }
+    root.addEventListener('mouseenter', function () { hold(true); });
+    /* Keyboard focus holds the slide; a mouse click on a control does not. */
+    function keyboardFocusInside() { return !!root.querySelector(':focus-visible'); }
+    root.addEventListener('mouseleave', function () { hold(keyboardFocusInside()); });
+    root.addEventListener('focusin', function (event) { if (event.target.matches(':focus-visible')) hold(true); });
+    root.addEventListener('focusout', function (event) {
+      if (!root.contains(event.relatedTarget) && !root.matches(':hover')) hold(false);
+    });
+
+    root.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href]');
+      if (link) TT.track('select_content', { content_type: 'home_carousel', item_id: link.getAttribute('href') });
+    });
+
+    setPlaying(playing);
+  }
+
   function init() {
     initMenu();
     initShare();
+    initCarousel();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -1,0 +1,103 @@
+{%- comment -%}
+  Home page "Suggested reads" carousel (dark band under the intro).
+  Slides, in order: the featured story from _config.yml (featured:), the other
+  articles newest first, then the newest reviews, up to home_carousel.limit.
+  Parameter: featured (the featured document, chosen in index.html).
+
+  Without JavaScript the first slide shows and the "Up next" links still work.
+  assets/js/site.js adds rotation (every 7 seconds, paused on hover, on focus,
+  with the Pause button, and never started for reduced-motion users),
+  previous/next buttons and the slide picker.
+{%- endcomment -%}
+{%- assign hc_limit = site.home_carousel.limit | default: 7 -%}
+{%- assign hc_items = "" | split: "" -%}
+{%- if include.featured -%}{%- assign hc_items = hc_items | push: include.featured -%}{%- endif -%}
+{%- assign hc_posts = site.posts | where_exp: "item", "item.url != include.featured.url" -%}
+{%- assign hc_reviews = site.reviews | sort: "date" | reverse -%}
+{%- assign hc_items = hc_items | concat: hc_posts | concat: hc_reviews -%}
+{%- assign hc_count = hc_items.size -%}
+{%- if hc_count > hc_limit -%}{%- assign hc_count = hc_limit -%}{%- endif -%}
+{%- if hc_count > 0 %}
+<section class="carousel" aria-roledescription="carousel" aria-labelledby="carousel-heading" data-carousel>
+  <div class="carousel__inner wrap">
+    <div class="carousel__main">
+      <div class="carousel__head">
+        <h2 class="carousel__heading" id="carousel-heading">Suggested reads</h2>
+        <div class="carousel__controls" data-carousel-controls hidden>
+          <button type="button" class="carousel__pause" data-carousel-pause>Pause</button>
+        </div>
+      </div>
+      <div class="carousel__stage">
+        <ul class="carousel__slides" data-carousel-slides aria-live="off">
+          {%- for item in hc_items limit: hc_count %}
+            {%- if item.collection == "reviews" -%}
+              {%- assign hc_genre = site.data.genres | where: "key", item.primary_genre | first -%}
+              {%- if item.media_type == "tv" -%}{%- assign hc_kind = "TV review" -%}{%- else -%}{%- assign hc_kind = "Movie review" -%}{%- endif -%}
+              {%- assign hc_title = item.headline | default: item.title -%}
+              {%- assign hc_cta = "Read the review" -%}
+              {%- assign hc_shape = "poster" -%}
+            {%- else -%}
+              {%- assign hc_genre = nil -%}
+              {%- assign hc_kind = item.kicker | default: "Article" -%}
+              {%- assign hc_title = item.title -%}
+              {%- assign hc_cta = "Read the article" -%}
+              {%- assign hc_shape = "wide" -%}
+            {%- endif %}
+          <li class="carousel__slide carousel__slide--{{ hc_shape }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ hc_count }}" data-carousel-slide{% unless forloop.first %} hidden{% endunless %}{% if hc_genre %} style="--genre-accent: {{ hc_genre.accent }}"{% endif %}>
+            <div class="carousel__frame">
+              {%- if item.image %}
+              <img class="carousel__backdrop" src="{{ item.image | relative_url }}" alt="" aria-hidden="true" decoding="async"{% unless forloop.first %} loading="lazy"{% endunless %}>
+              <img class="carousel__art" src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: '' | escape }}" {% if hc_shape == "poster" %}width="800" height="1000"{% else %}width="1200" height="750"{% endif %} decoding="async"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+              {%- endif %}
+            </div>
+            <div class="carousel__caption">
+              <p class="carousel__kind">{{ hc_kind }}{% if hc_genre %}<span class="carousel__genre">{{ hc_genre.name }}</span>{% endif %}</p>
+              <h3 class="carousel__title"><a href="{{ item.url | relative_url }}">{{ hc_title }}</a></h3>
+              {%- if item.collection == "reviews" %}
+              <p class="carousel__film">{{ item.title }} ({{ item.year }})</p>
+              {%- endif %}
+              <p class="carousel__excerpt">{{ item.excerpt | strip_html | normalize_whitespace }}</p>
+              <a class="carousel__cta" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true">{{ hc_cta }}</a>
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+        <div class="carousel__arrows" data-carousel-arrows hidden>
+          <button type="button" class="carousel__arrow carousel__arrow--prev" data-carousel-prev aria-label="Previous suggestion"><span aria-hidden="true">‹</span></button>
+          <button type="button" class="carousel__arrow carousel__arrow--next" data-carousel-next aria-label="Next suggestion"><span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <ol class="carousel__dots" data-carousel-dots hidden>
+        {%- for item in hc_items limit: hc_count %}
+        <li><button type="button" class="carousel__dot" data-carousel-dot="{{ forloop.index0 }}" aria-label="Show suggestion {{ forloop.index }}: {{ item.title | escape }}"{% if forloop.first %} aria-current="true"{% endif %}><span class="carousel__dot-fill"></span></button></li>
+        {%- endfor %}
+      </ol>
+    </div>
+
+    <aside class="carousel__next" aria-labelledby="carousel-next-heading">
+      <h3 class="carousel__next-heading" id="carousel-next-heading">Up next</h3>
+      <ul class="carousel__next-list" data-carousel-next-list>
+        {%- for item in hc_items limit: hc_count %}
+          {%- if item.collection == "reviews" -%}
+            {%- assign hc_genre = site.data.genres | where: "key", item.primary_genre | first -%}
+            {%- if item.media_type == "tv" -%}{%- assign hc_kind = "TV review" -%}{%- else -%}{%- assign hc_kind = "Movie review" -%}{%- endif -%}
+            {%- assign hc_meta = hc_kind | append: ", " | append: hc_genre.name -%}
+          {%- else -%}
+            {%- assign hc_meta = item.kicker | default: "Article" -%}
+          {%- endif %}
+        <li class="carousel__next-item carousel__next-item--{% if item.collection == 'reviews' %}poster{% else %}wide{% endif %}" data-carousel-next-item="{{ forloop.index0 }}"{% if forloop.index0 < 1 or forloop.index0 > 3 %} hidden{% endif %}>
+          <a class="carousel__next-link" href="{{ item.url | relative_url }}">
+            {%- if item.image %}<img class="carousel__next-thumb" src="{{ item.image | relative_url }}" alt="" width="64" height="80" loading="lazy" decoding="async">{% endif %}
+            <span class="carousel__next-text">
+              <span class="carousel__next-title">{{ item.title }}</span>
+              <span class="carousel__next-meta">{{ hc_meta }}</span>
+            </span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p class="carousel__browse"><a href="{{ '/reviews/' | relative_url }}">Browse all reviews</a></p>
+    </aside>
+  </div>
+</section>
+{%- endif -%}

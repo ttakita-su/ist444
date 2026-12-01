@@ -53,7 +53,7 @@ twisted-takes/
 ├── _config.yml            Site settings: brand, address, featured story, social, analytics, form, privacy
 ├── Gemfile                Ruby gems for local preview (github-pages = the versions GitHub builds with)
 ├── .gitignore             Keeps build output, installed gems, Gemfile.lock and node_modules out of Git
-├── index.html             Home page: intro, featured story, genre sections, recent articles, weekly question
+├── index.html             Home page: intro, Suggested reads carousel, social band, genre sections, recent articles, weekly question
 ├── reviews/index.html     Reviews page: search, genre and format filters, sorting
 ├── genres/index.html      Genre index (all genre hubs)
 ├── genres/<key>.md        One hub per genre: fantasy, rom-com, drama, comedy, mystery-thriller
@@ -258,7 +258,7 @@ All settings live in `_config.yml`. Restart `bundle exec jekyll serve` after edi
 | `lang`, `locale` | `"en-US"`, `"en_US"` | `<html lang>` and `og:locale`. |
 | `author` | `"Twisted Takes"` | Fallback byline. The `defaults:` block also sets `author: "Twisted Takes"` for reviews, posts and Watch Next, so credit a writer with `author:` in that file's front matter. |
 | `url`, `baseurl` | see above | The site address ([Base path](#base-path-and-article-urls)). |
-| `featured.collection`, `featured.slug` | `posts`, `our-holiday-movie-series` | Story at the top of the home page. `collection` is `posts` or `watch_next`. If the slug is not found, the newest post is used. |
+| `featured.collection`, `featured.slug` | `posts`, `our-holiday-movie-series` | First slide of the home page Suggested reads carousel (`home_carousel.limit` sets the number of slides). `collection` is `posts` or `watch_next`. If the slug is not found, the newest post is used. |
 | `social.instagram`, `.tiktok`, `.youtube` | `""` | Profile URLs. Empty hides every link to that platform ([EDITOR_GUIDE §9](EDITOR_GUIDE.md#9-add-the-social-profile-urls)). |
 | `analytics.ga4_measurement_id` | `""` | GA4 Measurement ID (`G-…`). Empty = no analytics code on any page. |
 | `community_form.url`, `.embed_url`, `.provider`, `.label` | `""`, `""`, `""`, button text | Optional external form ([EDITOR_GUIDE §11](EDITOR_GUIDE.md#11-connect-an-external-community-form)). |
@@ -414,7 +414,7 @@ Both scripts read `url` and `baseurl` from `_config.yml` and check the built `_s
 | `--url "https://USERNAME.github.io"` | Check against a different host |
 | `--expect-analytics` | Require the GA4 tag exactly once per page (production build with an ID) |
 
-**`node tools/browser-check.mjs`**: runs Chromium through Playwright against `_site/`, served like GitHub Pages (under the base path, 404.html for unknown URLs). One-time setup: `cd tools && npm install && npx playwright install chromium`. It checks the home page sections and featured link, direct review loads, copy-link feedback, Reviews search, combined filters, sorting, address-bar state, clear filters, the TV empty state, header search, genre hubs, Watch Next collections, the skip link, the 404 page, the mobile menu, no horizontal scrolling at 320, 375, 820 and 1280 px, the no-JavaScript fallback, console errors, and that no analytics requests happen unless expected.
+**`node tools/browser-check.mjs`**: runs Chromium through Playwright against `_site/`, served like GitHub Pages (under the base path, 404.html for unknown URLs). One-time setup: `cd tools && npm install && npx playwright install chromium`. It checks the home page sections and featured link, the carousel's arrows, picker, Up next and Pause, reduced motion, direct review loads, copy-link feedback, Reviews search, combined filters, sorting, address-bar state, clear filters, the TV empty state, header search, genre hubs, Watch Next collections, the skip link, the 404 page, the mobile menu, no horizontal scrolling at 320, 375, 820 and 1280 px, the no-JavaScript fallback, console errors, and that no analytics requests happen unless expected.
 
 | Flag | Use |
 |---|---|
