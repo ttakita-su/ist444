@@ -201,8 +201,44 @@ main:focus { outline: none; }
 
 /* ---------- Masthead ------------------------------------------------------- */
 
+/* Social strip at the very top of every page */
+.topbar { background: var(--color-accent); color: #fff; }
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  min-height: 48px;
+}
+.topbar__text { margin: 0; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.02em; }
+.topbar__list { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.topbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.topbar__link:hover { color: #fff; background: rgba(255, 255, 255, 0.16); }
+.topbar__link:focus-visible { outline-color: #fff; outline-offset: -2px; }
+.topbar__icon { width: 22px; height: 22px; flex: none; }
+.topbar__handle { display: none; font-weight: 400; opacity: 0.85; }
+@media (min-width: 900px) {
+  .topbar__handle { display: inline; }
+  .topbar__name { display: none; }
+}
+@media (max-width: 599px) {
+  .topbar__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
 .masthead {
-  border-top: 4px solid var(--color-accent);
   background: var(--color-bg);
 }
 
