@@ -315,7 +315,7 @@ All settings live in `_config.yml`. Restart `bundle exec jekyll serve` after edi
 
 | Event | When it fires | Parameters |
 |---|---|---|
-| `search` | Reviews page, about 1.2 s after typing stops (2+ characters), once per distinct term; also when the page opens with `?q=` from the header search | `search_term`: the normalized term (lowercase, max 60 characters) **only if it matched at least one review** and contains no `@` or 5+ digit run, otherwise `(no match)`; `results_count`: number of reviews shown |
+| `search` | Reviews page, about 1.2 s after typing stops (2+ characters), once per distinct term; also when the page opens with `?q=` in its address | `search_term`: the normalized term (lowercase, max 60 characters) **only if it matched at least one review** and contains no `@` or 5+ digit run, otherwise `(no match)`; `results_count`: number of reviews shown |
 | `filter_genre` | A genre checkbox is checked or unchecked | `genre` (`fantasy`, `rom-com`, `drama`, `comedy`, `mystery-thriller`); `filter_action` (`add` or `remove`) |
 | `filter_format` | A Format option is chosen | `format` (`all`, `movie`, `tv`) |
 | `sort_reviews` | The Sort menu changes | `sort_order` (`title`, `title-desc`, `year-desc`, `year`) |
@@ -414,7 +414,7 @@ Both scripts read `url` and `baseurl` from `_config.yml` and check the built `_s
 | `--url "https://USERNAME.github.io"` | Check against a different host |
 | `--expect-analytics` | Require the GA4 tag exactly once per page (production build with an ID) |
 
-**`node tools/browser-check.mjs`**: runs Chromium through Playwright against `_site/`, served like GitHub Pages (under the base path, 404.html for unknown URLs). One-time setup: `cd tools && npm install && npx playwright install chromium`. It checks the home page sections and featured link, the carousel's arrows, picker, Up next and Pause, reduced motion, direct review loads, copy-link feedback, Reviews search, combined filters, sorting, address-bar state, clear filters, the TV empty state, header search, genre hubs, Watch Next collections, the skip link, the 404 page, the mobile menu, no horizontal scrolling at 320, 375, 820 and 1280 px, the no-JavaScript fallback, console errors, and that no analytics requests happen unless expected.
+**`node tools/browser-check.mjs`**: runs Chromium through Playwright against `_site/`, served like GitHub Pages (under the base path, 404.html for unknown URLs). One-time setup: `cd tools && npm install && npx playwright install chromium`. It checks the home page sections and featured link, the carousel's arrows, picker, Up next and Pause, reduced motion, direct review loads, copy-link feedback, Reviews search, combined filters, sorting, address-bar state, clear filters, the TV empty state, genre hubs, Watch Next collections, the skip link, the 404 page, the mobile menu, no horizontal scrolling at 320, 375, 820 and 1280 px, the no-JavaScript fallback, console errors, and that no analytics requests happen unless expected.
 
 | Flag | Use |
 |---|---|

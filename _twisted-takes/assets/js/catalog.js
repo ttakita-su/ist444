@@ -27,8 +27,6 @@
   var articlesTerm = root.querySelector('[data-catalog-articles-term]');
   var indexUrl = root.getAttribute('data-index-url');
   var tvTotal = parseInt(root.getAttribute('data-tv-total'), 10) || 0;
-  var siteSearch = document.querySelector('[data-site-search]');
-  var siteSearchInput = siteSearch ? siteSearch.querySelector('input[name="q"]') : null;
 
   var SORTS = ['title', 'title-desc', 'year-desc', 'year'];
   var TYPES = ['all', 'movie', 'tv'];
@@ -90,7 +88,6 @@
 
   function writeControls(state) {
     searchInput.value = state.q;
-    if (siteSearchInput) siteSearchInput.value = state.q;
     typeRadios.forEach(function (r) { r.checked = r.value === state.type; });
     genreBoxes.forEach(function (b) { b.checked = state.genres.indexOf(b.value) !== -1; });
     sortSelect.value = state.sort;
@@ -262,7 +259,6 @@
     var state = readControls();
     var shown = apply(state);
     writeUrl(state);
-    if (siteSearchInput && options && options.syncHeader) siteSearchInput.value = state.q;
     trackSearch(state, shown);
   }
 
@@ -275,13 +271,13 @@
 
   searchInput.addEventListener('input', function () {
     window.clearTimeout(inputTimer);
-    inputTimer = window.setTimeout(function () { update({ syncHeader: true }); }, 200);
+    inputTimer = window.setTimeout(function () { update(); }, 200);
   });
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     window.clearTimeout(inputTimer);
-    update({ syncHeader: true });
+    update();
   });
 
   sortSelect.addEventListener('change', function () {
@@ -319,16 +315,6 @@
       update();
       var movieRadio = typeRadios.filter(function (r) { return r.value === 'movie'; })[0];
       if (movieRadio) movieRadio.focus();
-    });
-  }
-
-  /* On this page, the header search box drives the catalog instead of reloading. */
-  if (siteSearch && siteSearchInput) {
-    siteSearch.addEventListener('submit', function (event) {
-      event.preventDefault();
-      searchInput.value = siteSearchInput.value;
-      update();
-      searchInput.focus();
     });
   }
 })();

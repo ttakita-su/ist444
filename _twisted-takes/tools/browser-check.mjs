@@ -236,17 +236,6 @@ await check('Reviews: TV filter lists TV reviews (or the empty state, and "Show 
   await page.close();
 });
 
-await check('Header search from another page lands on filtered Reviews', async () => {
-  const { page } = await open(desktop, '/genres/');
-  await page.fill('#site-search-input', 'cozy');
-  await Promise.all([page.waitForNavigation(), page.press('#site-search-input', 'Enter')]);
-  assert(page.url().includes(base + '/reviews/?q=cozy'), `landed on ${page.url()}`);
-  assert(await page.inputValue('#catalog-q') === 'cozy', 'catalog search not prefilled');
-  const n = await visibleCount(page);
-  assert(n > 0 && n < reviewsIn(), `cozy search showed ${n}`);
-  await page.close();
-});
-
 await check(`Genre hubs: ${GENRES.length} pages, every movie and TV review, links to the other genres`, async () => {
   for (const key of GENRES) {
     const { page, response } = await open(desktop, `/genres/${key}/`);
@@ -305,7 +294,7 @@ await check('Phone (375px): menu toggle, no horizontal overflow on key pages', a
   const toggle = page.locator('[data-menu-toggle]');
   assert(await toggle.isVisible(), 'menu button not visible');
   assert(!(await page.locator('#site-nav').isVisible()), 'nav should start collapsed');
-  assert(await page.locator('#site-search-input').isVisible(), 'search not visible on phone');
+  assert(await page.locator('.topbar__link').count() === 3, 'social links missing on phone');
   await toggle.click();
   assert(await page.locator('#site-nav').isVisible(), 'nav did not open');
   assert(await toggle.getAttribute('aria-expanded') === 'true', 'aria-expanded not true');
